@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXP 1 — Init Code</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    * { font-family: 'Inter', sans-serif; }
+    body { background: #0f172a; }
+    .code-block { background: #1e293b; border: 1px solid #334155; }
+    .kw { color: #c084fc; } .fn { color: #60a5fa; } .str { color: #34d399; }
+    .cm { color: #64748b; font-style: italic; } .nu { color: #fbbf24; }
+    .op { color: #f472b6; } .var { color: #e2e8f0; }
+  </style>
+</head>
+<body class="antialiased">
+
+<div class="max-w-4xl mx-auto px-4 py-12">
+
+  <div class="flex items-center justify-between mb-10">
+    <div>
+      <span class="text-xs font-semibold text-indigo-400 uppercase tracking-widest">Experiment 1 · Code</span>
+      <h1 class="text-3xl font-bold text-white mt-1">Weight Init Implementations</h1>
+      <p class="text-slate-400 text-sm mt-1">PyTorch code for default, Xavier, and He initialization</p>
+    </div>
+    <a href="flow.html" class="text-xs text-indigo-400 hover:text-indigo-300 underline underline-offset-2">← back to flow</a>
+  </div>
+
+  <!-- Intro snippet -->
+  <div class="bg-indigo-900/40 border border-indigo-800 rounded-xl px-5 py-4 mb-8 text-sm text-indigo-200">
+    The <span class="font-mono text-indigo-300">_init_weights()</span> method in the MLP class. Everything else (adam, lr=0.001, dropout=0.2, BN) stays identical — only this block changes between runs.
+  </div>
+
+  <!-- Default -->
+  <div class="mb-6">
+    <div class="flex items-center gap-3 mb-3">
+      <span class="w-8 h-8 rounded-lg bg-slate-700 text-slate-300 flex items-center justify-center text-sm font-bold">D</span>
+      <div><h2 class="text-lg font-bold text-white">Default</h2><p class="text-xs text-slate-500">PyTorch's built-in init (uniform)</p></div>
+    </div>
+    <div class="code-block rounded-2xl p-5 overflow-x-auto">
+      <pre class="text-sm leading-7"><span class="kw">def</span> <span class="fn">_init_weights</span>(<span class="var">self</span>, <span class="var">method</span>):
+    <span class="kw">for</span> <span class="var">m</span> <span class="kw">in</span> <span class="var">self</span>.modules():
+        <span class="kw">if</span> <span class="fn">isinstance</span>(<span class="var">m</span>, nn.Linear):
+            <span class="cm"># PyTorch default: Uniform(-1/√in, 1/√in)</span>
+            <span class="kw">pass</span>  <span class="cm"># nothing to do — default is automatic</span>
+            <span class="kw">if</span> <span class="var">m</span>.bias <span class="kw">is</span> <span class="kw">not</span> <span class="kw">None</span>:
+                nn.init.zeros_(<span class="var">m</span>.bias)</pre>
+    </div>
+  </div>
+
+  <!-- Xavier -->
+  <div class="mb-6">
+    <div class="flex items-center gap-3 mb-3">
+      <span class="w-8 h-8 rounded-lg bg-emerald-800 text-emerald-300 flex items-center justify-center text-sm font-bold">X</span>
+      <div><h2 class="text-lg font-bold text-white">Xavier (Glorot)</h2><p class="text-xs text-slate-500">Glorot & Bengio, 2010 — uniform(-√6/√(in+out), √6/√(in+out))</p></div>
+    </div>
+    <div class="code-block rounded-2xl p-5 overflow-x-auto">
+      <pre class="text-sm leading-7"><span class="kw">def</span> <span class="fn">_init_weights</span>(<span class="var">self</span>, <span class="var">method</span>):
+    <span class="kw">for</span> <span class="var">m</span> <span class="kw">in</span> <span class="var">self</span>.modules():
+        <span class="kw">if</span> <span class="fn">isinstance</span>(<span class="var">m</span>, nn.Linear):
+            <span class="kw">if</span> <span class="var">method</span> == <span class="str">"xavier"</span>:
+                nn.init.xavier_uniform_(<span class="var">m</span>.weight)
+            <span class="kw">if</span> <span class="var">m</span>.bias <span class="kw">is</span> <span class="kw">not</span> <span class="kw">None</span>:
+                nn.init.zeros_(<span class="var">m</span>.bias)</pre>
+    </div>
+  </div>
+
+  <!-- He -->
+  <div class="mb-6">
+    <div class="flex items-center gap-3 mb-3">
+      <span class="w-8 h-8 rounded-lg bg-sky-800 text-sky-300 flex items-center justify-center text-sm font-bold">H</span>
+      <div><h2 class="text-lg font-bold text-white">He (Kaiming)</h2><p class="text-xs text-slate-500">He et al., 2015 — normal(0, √(2/in)) for ReLU</p></div>
+    </div>
+    <div class="code-block rounded-2xl p-5 overflow-x-auto">
+      <pre class="text-sm leading-7"><span class="kw">def</span> <span class="fn">_init_weights</span>(<span class="var">self</span>, <span class="var">method</span>):
+    <span class="kw">for</span> <span class="var">m</span> <span class="kw">in</span> <span class="var">self</span>.modules():
+        <span class="kw">if</span> <span class="fn">isinstance</span>(<span class="var">m</span>, nn.Linear):
+            <span class="kw">if</span> <span class="var">method</span> == <span class="str">"he"</span>:
+                nn.init.kaiming_uniform_(<span class="var">m</span>.weight, <span class="var">nonlinearity</span>=<span class="str">"relu"</span>)
+            <span class="kw">if</span> <span class="var">m</span>.bias <span class="kw">is</span> <span class="kw">not</span> <span class="kw">None</span>:
+                nn.init.zeros_(<span class="var">m</span>.bias)</pre>
+    </div>
+  </div>
+
+  <!-- All together -->
+  <div class="mt-8">
+    <div class="flex items-center gap-3 mb-3">
+      <span class="w-8 h-8 rounded-lg bg-violet-800 text-violet-300 flex items-center justify-center text-sm font-bold">*</span>
+      <div><h2 class="text-lg font-bold text-white">Full Method</h2><p class="text-xs text-slate-500">The actual code used in training</p></div>
+    </div>
+    <div class="code-block rounded-2xl p-5 overflow-x-auto">
+      <pre class="text-sm leading-7"><span class="kw">def</span> <span class="fn">_init_weights</span>(<span class="var">self</span>, <span class="var">method</span>):
+    <span class="kw">for</span> <span class="var">m</span> <span class="kw">in</span> <span class="var">self</span>.modules():
+        <span class="kw">if</span> <span class="fn">isinstance</span>(<span class="var">m</span>, nn.Linear):
+            <span class="kw">if</span> <span class="var">method</span> == <span class="str">"xavier"</span>:
+                nn.init.xavier_uniform_(<span class="var">m</span>.weight)
+            <span class="kw">elif</span> <span class="var">method</span> == <span class="str">"he"</span>:
+                nn.init.kaiming_uniform_(<span class="var">m</span>.weight, <span class="var">nonlinearity</span>=<span class="str">"relu"</span>)
+            <span class="cm"># else: default — PyTorch's built-in uniform init</span>
+            <span class="kw">if</span> <span class="var">m</span>.bias <span class="kw">is</span> <span class="kw">not</span> <span class="kw">None</span>:
+                nn.init.zeros_(<span class="var">m</span>.bias)
+
+<span class="cm"># Called per run:</span>
+<span class="var">model</span> = MLP(<span class="nu">23</span>, dropout=<span class="nu">0.2</span>, use_batchnorm=<span class="kw">True</span>, init_method=<span class="str">"xavier"</span>)
+<span class="cm"># Only init_method changes: "default" | "xavier" | "he"</span></pre>
+    </div>
+  </div>
+
+  <div class="border-t border-slate-800 mt-12 pt-6 text-center text-xs text-slate-600">
+    Credit Default Prediction — EXP 1 Init Code
+  </div>
+</div>
+</body>
+</html>

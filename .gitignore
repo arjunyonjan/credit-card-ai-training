@@ -1,3 +1,12 @@
+*.pyc
 .venv/
 __pycache__/
-*.pyc
+mlruns/
+.ipynb_checkpoints/
+*.csv
+*.xls
+*.xlsx
+*.pth
+*.pkl
+mlflow.db
+graphify-out/

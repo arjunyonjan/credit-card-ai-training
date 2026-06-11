@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 3 — Deep Learning II</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } } }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    * { font-family: 'Inter', sans-serif; }
+    body { background: #f8fafc; }
+    .card { transition: all 0.2s; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -8px rgba(0,0,0,0.08); }
+  </style>
+</head>
+<body class="antialiased text-slate-700">
+
+<div class="max-w-4xl mx-auto px-4 py-12">
+
+  <!-- Pipeline banner -->
+  <svg viewBox="0 0 800 60" class="w-full mb-8" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#8b5cf6"/>
+      </linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#06b6d4"/>
+      </linearGradient>
+    </defs>
+    <!-- Dataset -->
+    <rect x="10" y="18" width="90" height="24" rx="6" fill="#6366f1" opacity="0.15" stroke="#6366f1" stroke-width="1.5"/>
+    <text x="55" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="#6366f1">Dataset</text>
+    <path d="M100 30 h20" stroke="#cbd5e1" stroke-width="1.5"/>
+    <polygon points="120,26 128,30 120,34" fill="#cbd5e1"/>
+    <!-- Model Pipeline -->
+    <rect x="128" y="11" width="120" height="38" rx="8" fill="url(#g1)" opacity="0.12" stroke="url(#g1)" stroke-width="1.5"/>
+    <text x="188" y="30" text-anchor="middle" font-size="10" font-weight="600" fill="#4f46e5">Model Pipeline</text>
+    <text x="188" y="42" text-anchor="middle" font-size="8" fill="#818cf8">(PyTorch)</text>
+    <path d="M248 30 h20" stroke="#cbd5e1" stroke-width="1.5"/>
+    <polygon points="268,26 276,30 268,34" fill="#cbd5e1"/>
+    <!-- Experiment Tracking -->
+    <rect x="276" y="11" width="110" height="38" rx="8" fill="url(#g2)" opacity="0.12" stroke="url(#g2)" stroke-width="1.5"/>
+    <text x="331" y="30" text-anchor="middle" font-size="10" font-weight="600" fill="#2563eb">Experiment Tracking</text>
+    <text x="331" y="42" text-anchor="middle" font-size="8" fill="#60a5fa">(MLflow)</text>
+    <path d="M386 30 h20" stroke="#cbd5e1" stroke-width="1.5"/>
+    <polygon points="406,26 414,30 406,34" fill="#cbd5e1"/>
+    <!-- API -->
+    <rect x="414" y="11" width="80" height="38" rx="8" fill="url(#g1)" opacity="0.12" stroke="url(#g1)" stroke-width="1.5"/>
+    <text x="454" y="30" text-anchor="middle" font-size="10" font-weight="600" fill="#4f46e5">API</text>
+    <text x="454" y="42" text-anchor="middle" font-size="8" fill="#818cf8">(FastAPI)</text>
+    <path d="M494 30 h20" stroke="#cbd5e1" stroke-width="1.5"/>
+    <polygon points="514,26 522,30 514,34" fill="#cbd5e1"/>
+    <!-- Dashboard -->
+    <rect x="522" y="11" width="100" height="38" rx="8" fill="url(#g2)" opacity="0.12" stroke="url(#g2)" stroke-width="1.5"/>
+    <text x="572" y="30" text-anchor="middle" font-size="10" font-weight="600" fill="#2563eb">Dashboard</text>
+    <text x="572" y="42" text-anchor="middle" font-size="8" fill="#60a5fa">(Streamlit)</text>
+  </svg>
+
+  <!-- Header -->
+  <div class="mb-10">
+    <div class="flex items-center gap-2 text-xs font-medium text-indigo-600 uppercase tracking-widest mb-2">
+      <span class="w-8 h-px bg-indigo-300"></span> Week 3
+    </div>
+    <h1 class="text-3xl font-bold text-slate-900">Deep Learning II</h1>
+    <p class="mt-2 text-slate-500 text-lg">Training optimization, experiment tracking, and model deployment.</p>
+  </div>
+
+  <!-- Objective -->
+  <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6 mb-8 card">
+    <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3">Objective</h2>
+    <p class="text-slate-700 text-sm leading-relaxed">
+      Develop a comprehensive understanding of advanced deep learning concepts and practices required to build, optimize,
+      evaluate, and deploy neural network models. Students will learn how training challenges such as vanishing and exploding
+      gradients can be addressed through proper weight initialization, regularization techniques, and optimization strategies.
+      They will gain hands-on experience in hyperparameter tuning, experiment tracking with MLflow, and designing end-to-end
+      training pipelines using PyTorch.
+    </p>
+    <p class="text-slate-700 text-sm leading-relaxed mt-3">
+      By the end of this week, students will be able to systematically improve model performance through experimentation,
+      evaluate models using appropriate metrics and error analysis, manage model artifacts and training experiments, and
+      deploy trained models as production-ready prediction services using FastAPI and Streamlit. The module emphasizes the
+      complete deep learning workflow, from model development and optimization to deployment and user-facing applications.
+    </p>
+  </div>
+
+  <!-- Topics -->
+  <div class="bg-white rounded-xl border border-slate-200 p-6 mb-8 card">
+    <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-4">Topics</h2>
+    <div class="space-y-3 text-sm">
+      <div class="flex gap-3">
+        <span class="text-indigo-500 font-bold shrink-0">1.</span>
+        <div><span class="font-semibold text-slate-800">Training Challenges and Weight Initialization:</span> Vanishing Gradients, Exploding Gradients, Why Weight Initialization Matters, Zero Initialization Problem, Xavier (Glorot) Initialization, He Initialization</div>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-indigo-500 font-bold shrink-0">2.</span>
+        <div><span class="font-semibold text-slate-800">Regularization and Generalization:</span> Overfitting vs Generalization, L1 Regularization, L2 Regularization (Weight Decay), Dropout, Batch Normalization, Early Stopping</div>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-indigo-500 font-bold shrink-0">3.</span>
+        <div><span class="font-semibold text-slate-800">Optimization and Hyperparameter Tuning:</span> Optimizer Selection (SGD, Momentum, RMSProp, Adam, AdamW), Learning Rate, Batch Size, Hidden Layers and Hidden Units, Dropout Rate, Learning Rate Scheduling, Grid Search, Random Search</div>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-indigo-500 font-bold shrink-0">4.</span>
+        <div><span class="font-semibold text-slate-800">Experiment Tracking and Model Management:</span> Introduction to MLflow, Logging Parameters and Metrics, Tracking Experiment Runs, Comparing Model Performance, Logging Model Artifacts, Selecting the Best Model</div>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-indigo-500 font-bold shrink-0">5.</span>
+        <div><span class="font-semibold text-slate-800">Deep Learning Training Pipeline:</span> Data Preparation and Feature Engineering, Train / Validation / Test Split, Training Loop Implementation, Model Evaluation Metrics, Checkpoint Saving, Model Persistence, Error Analysis</div>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-indigo-500 font-bold shrink-0">6.</span>
+        <div><span class="font-semibold text-slate-800">Model Serving with FastAPI:</span> Loading Trained Models, Building Prediction APIs, Request and Response Validation, API Testing and Documentation</div>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-indigo-500 font-bold shrink-0">7.</span>
+        <div><span class="font-semibold text-slate-800">Interactive Applications with Streamlit:</span> Streamlit Fundamentals, Building Prediction Dashboards, Visualizing Prediction, Integrating Streamlit with FastAPI</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task -->
+  <div class="bg-white rounded-xl border border-slate-200 p-6 mb-8 card">
+    <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3">Task</h2>
+    <p class="text-sm text-slate-700 leading-relaxed">
+      Using the <span class="font-medium">Default of Credit Card Clients Dataset</span>, develop a complete deep learning
+      solution to predict whether a customer will default on their credit card payment in the following month.
+    </p>
+    <div class="mt-3 bg-slate-50 rounded-lg px-4 py-2.5 text-sm inline-block">
+      <span class="text-slate-400 text-xs">Dataset:</span>
+      <a href="https://www.kaggle.com/datasets/uciml/default-of-credit-card-clients-dataset" target="_blank" class="text-indigo-600 hover:text-indigo-800 underline underline-offset-2">kaggle.com/datasets/uciml/default-of-credit-card-clients-dataset</a>
+    </div>
+    <p class="text-xs text-slate-400 mt-3">The project should demonstrate the end-to-end deep learning lifecycle, including data preparation, model development, experimentation, evaluation, deployment, and user interaction.</p>
+  </div>
+
+  <!-- Requirements -->
+  <div class="bg-white rounded-xl border border-slate-200 p-6 mb-8 card">
+    <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-4">Requirements</h2>
+    <ul class="space-y-2 text-sm">
+      <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-2 shrink-0"></span>Perform exploratory data analysis (EDA) and data preprocessing.</li>
+      <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-2 shrink-0"></span>Build and train a Multi-Layer Perceptron (MLP) using PyTorch.</li>
+      <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-2 shrink-0"></span>Experiment with different weight initialization strategies and optimizers.</li>
+      <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-2 shrink-0"></span>Apply regularization techniques such as Dropout, Batch Normalization, Early Stopping, and Weight Decay.</li>
+      <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-2 shrink-0"></span>Perform hyperparameter tuning to identify the best-performing model.</li>
+      <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-2 shrink-0"></span>Track experiments, parameters, metrics, and model artifacts using MLflow.</li>
+      <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-2 shrink-0"></span>Evaluate model performance using appropriate classification metrics and error analysis.</li>
+      <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-2 shrink-0"></span>Save and load the trained model for inference.</li>
+      <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-2 shrink-0"></span>Develop a FastAPI service that exposes prediction functionality.</li>
+      <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-2 shrink-0"></span>Build a Streamlit dashboard that interacts with the FastAPI service and displays prediction results.</li>
+    </ul>
+  </div>
+
+  <!-- Deliverables -->
+  <div class="bg-white rounded-xl border border-slate-200 p-6 mb-8 card">
+    <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-4">Deliverables</h2>
+    <ol class="space-y-2 text-sm list-decimal list-inside marker:text-indigo-500 marker:font-bold">
+      <li>Jupyter Notebook or Google Colab notebook containing: EDA and preprocessing, model development and training, regularization experiments, hyperparameter tuning, model evaluation.</li>
+      <li>MLflow experiment logs demonstrating model comparison and best model selection.</li>
+      <li>Saved model and preprocessing artifacts.</li>
+      <li>FastAPI application source code.</li>
+      <li>Streamlit dashboard source code.</li>
+    </ol>
+  </div>
+
+  <!-- Expected Outcome -->
+  <div class="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-100 rounded-xl p-6 card">
+    <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3">Expected Outcome</h2>
+    <p class="text-sm text-slate-700 leading-relaxed">
+      The completed solution should demonstrate the ability to improve model performance through experimentation, manage
+      experiments with MLflow, and deploy a production-ready deep learning application using FastAPI and Streamlit.
+    </p>
+  </div>
+
+  <!-- Footer -->
+  <div class="border-t border-slate-200 mt-10 pt-6 text-center text-xs text-slate-400">
+    Deep Learning II — Module 3
+  </div>
+
+</div>
+
+</body>
+</html>
