@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dev — Credit Default ML Pipeline</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-[#0b1120] min-h-screen antialiased text-slate-500">
+
+  <div class="max-w-6xl mx-auto px-6 py-12">
+
+    <!-- ===== HEADER ===== -->
+    <div class="text-center mb-12">
+      <div class="inline-flex items-center gap-3 px-6 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-900/40 via-purple-900/30 to-indigo-900/40 border border-indigo-700/40 shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+        <span class="text-sm font-semibold text-indigo-300 tracking-wide">
+          <svg class="w-4 h-4 inline-block -mt-0.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/></svg>
+          Alpinist AI Training — Week 3
+        </span>
+        <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+      </div>
+
+      <div class="flex items-start justify-between mt-6 mb-8">
+        <div>
+          <div class="flex items-center gap-3 mb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+            <span class="text-[11px] font-semibold text-indigo-400 uppercase tracking-[.2em]">Full Pipeline</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+          </div>
+          <h1 class="text-4xl font-extrabold text-slate-100 tracking-tight">
+            Credit Default — ML Pipeline — Experiments
+          </h1>
+          <h2 class="text-base text-slate-400 mt-1.5 font-medium">Project Flow</h2>
+          <p class="text-slate-400 mt-2 text-[15px]">Credit default prediction — end-to-end lifecycle</p>
+        </div>
+        <div class="hidden md:flex gap-2">
+          <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-emerald-900/40 text-emerald-400 border border-emerald-700">✓ Setup done</span>
+          <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-amber-900/40 text-amber-400 border border-amber-700">Exp 1 done</span>
+          <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700">○ Exp 2–4 next</span>
+          <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700">○ Deploy later</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== OVERVIEW ===== -->
+    <div class="mb-16">
+      <div class="flex items-center gap-4 mb-5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-400 to-purple-600 text-white flex items-center justify-center text-sm font-bold shadow-lg shadow-indigo-900/30">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/></svg>
+        </div>
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-100 tracking-tight">Overview</h2>
+          <p class="text-sm text-slate-400">Tools & technologies used in the pipeline</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <div class="flex items-center gap-3 px-5 py-3 rounded-xl bg-slate-800 border border-slate-700 shadow-sm">
+          <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"/></svg>
+          <div><div class="text-sm font-semibold text-slate-200">Dataset</div><div class="text-xs text-slate-400">Credit Card Clients</div></div>
+        </div>
+        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+        <div class="flex items-center gap-3 px-5 py-3 rounded-xl bg-slate-800 border border-slate-700 shadow-sm">
+          <svg viewBox="0 0 64 64" class="w-5 h-5" fill="#ee4c2c"><g transform="matrix(2.21262 0 0 2.21262 -39.453867 -1.770085)"><path d="M40.8 9.3l-2.1 2.1c3.5 3.5 3.5 9.2 0 12.7s-9.2 3.5-12.7 0-3.5-9.2 0-12.7l5.6-5.6.7-.8V.8l-8.5 8.5a11.89 11.89 0 000 16.9 11.89 11.89 0 0016.9 0c4.8-4.7 4.8-12.3.1-16.9z"/><circle r="1.6" cy="7.1" cx="36.6"/></g></svg>
+          <div><div class="text-sm font-semibold text-slate-200">Model Pipeline</div><div class="text-xs text-slate-400">PyTorch · MLP</div></div>
+        </div>
+        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+        <div class="flex items-center gap-3 px-5 py-3 rounded-xl bg-slate-800 border border-slate-700 shadow-sm">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none"><path d="M18.9509 2.17634C14.0635 -1.24345 7.40926 -0.571051 3.30485 3.75735C-0.799556 8.08576 -1.11776 14.7663 2.55667 19.4652L6.22524 16.7724C4.40423 14.5134 4.03437 11.4124 5.27298 8.78843C6.51159 6.16448 9.1408 4.47914 12.0422 4.44929V7.31581Z" fill="#43C9ED"/><path d="M5.0491 21.8237C9.9365 25.2435 16.5907 24.5711 20.6951 20.2427C24.7996 15.9142 25.1178 9.2337 21.4433 4.5348L17.7748 7.2276C19.5958 9.4866 19.9656 12.5876 18.727 15.2116C17.4884 17.8355 14.8592 19.5209 11.9578 19.5507V16.6842Z" fill="#0194E2"/></svg>
+          <div><div class="text-sm font-semibold text-slate-200">Experiment Tracking</div><div class="text-xs text-slate-400">MLflow</div></div>
+        </div>
+        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+        <div class="flex items-center gap-3 px-5 py-3 rounded-xl bg-slate-800 border border-slate-700 shadow-sm">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="#009485"><path d="M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896"/></svg>
+          <div><div class="text-sm font-semibold text-slate-200">API</div><div class="text-xs text-slate-400">FastAPI</div></div>
+        </div>
+        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+        <div class="flex items-center gap-3 px-5 py-3 rounded-xl bg-slate-800 border border-slate-700 shadow-sm">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="#FF4B4B"><path d="M16.673 11.32l6.862-3.618c.233-.136.554.12.442.387L20.463 17.1zm-8.556-.229l3.473-5.187c.203-.328.578-.316.793-.028l7.886 11.75zm-3.375 7.25c-.28 0-.835-.284-.993-.716l-3.72-9.46c-.118-.331.139-.614.48-.464l19.474 10.306c-.149.147-.453.337-.72.334z"/></svg>
+          <div><div class="text-sm font-semibold text-slate-200">Dashboard</div><div class="text-xs text-slate-400">Streamlit</div></div>
+        </div>
+        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+        <div class="flex items-center gap-3 px-5 py-3 rounded-xl bg-slate-800 border border-slate-700 shadow-sm">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="#099cec"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></svg>
+          <div><div class="text-sm font-semibold text-slate-200">Container</div><div class="text-xs text-slate-400">Docker</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DATASET OVERVIEW ===== -->
+    <div class="mb-16">
+      <div class="flex items-center gap-4 mb-5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 text-white flex items-center justify-center text-sm font-bold shadow-lg shadow-cyan-900/30">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+        </div>
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-100 tracking-tight">credit_default_card.csv</h2>
+          <p class="text-sm text-slate-400"><strong class="text-slate-200 font-semibold">Source: UCI Machine Learning Repository · Taiwan (2009)</strong> — 30,000 clients × 25 columns — default payment next month</p>
+        </div>
+      </div>
+      <div class="bg-slate-800/80 rounded-2xl border border-slate-700 p-5">
+        <div class="grid md:grid-cols-5 gap-3 text-sm">
+          <div class="bg-cyan-900/30 rounded-xl px-4 py-3 border border-cyan-800/50 text-center">
+            <div class="text-xs font-semibold text-cyan-400 uppercase">Source</div>
+            <div class="text-cyan-200 font-medium mt-1">UCI ML Repo</div>
+            <div class="text-[10px] text-cyan-400">2009 · Taiwan</div>
+          </div>
+          <div class="bg-cyan-900/30 rounded-xl px-4 py-3 border border-cyan-800/50 text-center">
+            <div class="text-xs font-semibold text-cyan-400 uppercase">Rows</div>
+            <div class="text-cyan-200 font-medium mt-1">30,000</div>
+            <div class="text-[10px] text-cyan-400">clients</div>
+          </div>
+          <div class="bg-cyan-900/30 rounded-xl px-4 py-3 border border-cyan-800/50 text-center">
+            <div class="text-xs font-semibold text-cyan-400 uppercase">Features</div>
+            <div class="text-cyan-200 font-medium mt-1">23</div>
+            <div class="text-[10px] text-cyan-400">after dropping ID</div>
+          </div>
+          <div class="bg-amber-900/30 rounded-xl px-4 py-3 border border-amber-800/50 text-center">
+            <div class="text-xs font-semibold text-amber-400 uppercase">Target Split</div>
+            <div class="text-amber-200 font-medium mt-1">78% / 22%</div>
+            <div class="text-[10px] text-amber-400">non-default / default</div>
+          </div>
+          <div class="bg-cyan-900/30 rounded-xl px-4 py-3 border border-cyan-800/50 text-center">
+            <div class="text-xs font-semibold text-cyan-400 uppercase">Train/Val/Test</div>
+            <div class="text-cyan-200 font-medium mt-1">60 / 20 / 20</div>
+            <div class="text-[10px] text-cyan-400">18k · 6k · 6k</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DATA PREVIEW TABLE ===== -->
+    <div class="mb-16">
+      <div class="bg-gradient-to-r from-indigo-900/40 via-purple-900/30 to-indigo-900/40 border border-indigo-700/40 rounded-2xl p-6 md:p-8 mb-6 text-center">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-100 tracking-tight">
+          Credit Default Prediction — ML Pipeline
+        </h2>
+        <p class="text-base text-slate-400 mt-2 max-w-2xl mx-auto">
+          Predicting whether a client will default on their credit card payment next month
+          using a PyTorch MLP trained on 30,000 client records from Taiwan (2009).
+        </p>
+        <div class="flex justify-center gap-4 mt-4 text-xs text-slate-500">
+          <span class="text-indigo-400 font-semibold">23 features</span>
+          <span class="text-slate-600">·</span>
+          <span class="text-indigo-400 font-semibold">Binary classification</span>
+          <span class="text-slate-600">·</span>
+          <span class="text-indigo-400 font-semibold">PyTorch + MLflow</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 mb-5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-teal-400 to-cyan-600 text-white flex items-center justify-center text-sm font-bold shadow-lg shadow-cyan-900/30">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+        </div>
+        <div>
+          <h3 class="text-xl font-extrabold text-slate-100 tracking-tight">Data Preview</h3>
+          <p class="text-sm text-slate-400">First 5 rows of credit_card_default.csv — 25 columns</p>
+        </div>
+      </div>
+
+      <div class="bg-slate-800/80 rounded-2xl border border-slate-700 p-5 overflow-x-auto">
+        <table class="w-full text-xs font-mono whitespace-nowrap">
+          <thead>
+            <tr class="text-slate-400 border-b border-slate-600">
+              <th class="px-2 py-1.5 text-left text-indigo-300 sticky left-0 bg-slate-800/80">ID</th>
+              <th class="px-2 py-1.5 text-right">LIMIT_BAL</th>
+              <th class="px-2 py-1.5 text-center">SEX</th>
+              <th class="px-2 py-1.5 text-center">EDUCATION</th>
+              <th class="px-2 py-1.5 text-center">MARRIAGE</th>
+              <th class="px-2 py-1.5 text-center">AGE</th>
+              <th class="px-2 py-1.5 text-center">PAY_0</th>
+              <th class="px-2 py-1.5 text-center">PAY_2</th>
+              <th class="px-2 py-1.5 text-center">PAY_3</th>
+              <th class="px-2 py-1.5 text-center">PAY_4</th>
+              <th class="px-2 py-1.5 text-center">PAY_5</th>
+              <th class="px-2 py-1.5 text-center">PAY_6</th>
+              <th class="px-2 py-1.5 text-right">BILL_AMT1</th>
+              <th class="px-2 py-1.5 text-right">BILL_AMT2</th>
+              <th class="px-2 py-1.5 text-right">BILL_AMT3</th>
+              <th class="px-2 py-1.5 text-right">BILL_AMT4</th>
+              <th class="px-2 py-1.5 text-right">BILL_AMT5</th>
+              <th class="px-2 py-1.5 text-right">BILL_AMT6</th>
+              <th class="px-2 py-1.5 text-right">PAY_AMT1</th>
+              <th class="px-2 py-1.5 text-right">PAY_AMT2</th>
+              <th class="px-2 py-1.5 text-right">PAY_AMT3</th>
+              <th class="px-2 py-1.5 text-right">PAY_AMT4</th>
+              <th class="px-2 py-1.5 text-right">PAY_AMT5</th>
+              <th class="px-2 py-1.5 text-right">PAY_AMT6</th>
+              <th class="px-2 py-1.5 text-center text-amber-400 bg-amber-900/20">default</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-slate-700/50 text-slate-300 hover:bg-slate-700/30">
+              <td class="px-2 py-1.5 text-indigo-300 sticky left-0 bg-slate-800">1</td>
+              <td class="px-2 py-1.5 text-right">20000</td>
+              <td class="px-2 py-1.5 text-center">2</td>
+              <td class="px-2 py-1.5 text-center">2</td>
+              <td class="px-2 py-1.5 text-center">1</td>
+              <td class="px-2 py-1.5 text-center">24</td>
+              <td class="px-2 py-1.5 text-center">2</td>
+              <td class="px-2 py-1.5 text-center">2</td>
+              <td class="px-2 py-1.5 text-center">-1</td>
+              <td class="px-2 py-1.5 text-center">-1</td>
+              <td class="px-2 py-1.5 text-center">-2</td>
+              <td class="px-2 py-1.5 text-center">-2</td>
+              <td class="px-2 py-1.5 text-right">3913</td>
+              <td class="px-2 py-1.5 text-right">3102</td>
+              <td class="px-2 py-1.5 text-right">689</td>
+              <td class="px-2 py-1.5 text-right">0</td>
+              <td class="px-2 py-1.5 text-right">0</td>
+              <td class="px-2 py-1.5 text-right">0</td>
+              <td class="px-2 py-1.5 text-right">0</td>
+              <td class="px-2 py-1.5 text-right">689</td>
+              <td class="px-2 py-1.5 text-right">0</td>
+              <td class="px-2 py-1.5 text-right">0</td>
+              <td class="px-2 py-1.5 text-right">0</td>
+              <td class="px-2 py-1.5 text-right">0</td>
+              <td class="px-2 py-1.5 text-center text-amber-300 font-bold bg-amber-900/20">1</td>
+            </tr>
+            <tr class="border-b border-slate-700/50 text-slate-300 hover:bg-slate-700/30">
+              <td class="px-2 py-1.5 text-indigo-300 sticky left-0 bg-slate-800">2</td>
+              <td class="px-2 py-1.5 text-right">120000</td>
+              <td class="px-2 py-1.5 text-center">2</td>
+              <td class="px-2 py-1.5 text-center">2</td>
+              <td class="px-2 py-1.5 text-center">2</td>
+              <td class="px-2 py-1.5 text-center">26</td>
+              <td class="px-2 py-1.5 text-center">-1</td>
+              <td class="px-2 py-1.5 text-center">2</td>
+              <td class="px-2 py-1.5 text-center">0</td>
+              <td class="px-2 py-1.5 text-center">0</td>
+              <td class="px-2 py-1.5 text-center">0</td>
+              <td class="px-2 py-1.5 text-center">2</td>
+              <td class="px-2 py-1.5 text-right">2682</td>
+              <td class="px-2 py-1.5 text-right">1725</td>
+              <td class="px-2 py-1.5 text-right">2682</td>
+              <td class="px-2 py-1.5 text-right">3272</td>
+              <td class="px-2 py-1.5 text-right">3455</td>
+              <td class="px-2 py-1.5 text-right">3261</td>
+              <td class="px-2 py-1.5 text-right">0</td>
+              <td class="px-2 py-1.5 text-right">1000</td>
+              <td class="px-2 py-1.5 text-right">1000</td>
+              <td class="px-2 py-1.5 text-right">1000</td>
+              <td class="px-2 py-1.5 text-right">0</td>
+              <td class="px-2 py-1.5 text-right">2000</td>
+              <td class="px-2 py-1.5 text-center text-amber-300 font-bold bg-amber-900/20">1</td>
+            </tr>
+            <tr class="border-b border-slate-700/50 text-slate-300 hover:bg-slate-700/30">
+              <td class="px-2 py-1.5 text-indigo-300 sticky left-0 bg-slate-800">3</td>
+              <td class="px-2 py-1.5 text-right">90000</td>
+              <td class="px-2 py-1.5 text-center">2</td>
+              <td class="px-2 py-1.5 text-center">2</td>
+              <td class="px-2 py-1.5 text-center">2</td>
+              <td class="px-2 py-1.5 text-center">34</td>
+              <td class="px-2 py-1.5 text-center">0</td>
+              <td class="px-2 py-1.5 text-center">0</td>
+              <td class="px-2 py-1.5 text-center">0</td>
+              <td class="px-2 py-1.5 text-center">0</td>
+              <td class="px-2 py-1.5 text-center">0</td>
+              <td class="px-2 py-1.5 text-center">0</td>
+              <td class="px-2 py-1.5 text-right">29239</td>
+              <td class="px-2 py-1.5 text-right">14027</td>
+              <td class="px-2 py-1.5 text-right">13559</td>
+              <td class="px-2 py-1.5 text-right">14331</td>
+              <td class="px-2 py-1.5 text-right">14948</td>
+              <td class="px-2 py-1.5 text-right">15549</td>
+              <td class="px-2 py-1.5 text-right">1518</td>
+              <td class="px-2 py-1.5 text-right">1500</td>
+              <td class="px-2 py-1.5 text-right">1000</td>
+              <td class="px-2 py-1.5 text-right">1000</td>
+              <td class="px-2 py-1.5 text-right">1000</td>
+              <td class="px-2 py-1.5 text-right">5000</td>
+              <td class="px-2 py-1.5 text-center text-emerald-300 font-bold bg-emerald-900/20">0</td>
+            </tr>
+            <tr class="border-b border-slate-700/50 text-slate-300 hover:bg-slate-700/30">
+              <td class="px-2 py-1.5 text-indigo-300 sticky left-0 bg-slate-800">4</td>
+              <td class="px-2 py-1.5 text-right">50000</td>
+              <td class="px-2 py-1.5 text-center">2</td>
+              <td class="px-2 py-1.5 text-center">2</td>
+              <td class="px-2 py-1.5 text-center">1</td>
+              <td class="px-2 py-1.5 text-center">37</td>
+              <td class="px-2 py-1.5 text-center">0</td>
+              <td class="px-2 py-1.5 text-center">0</td>
+              <td class="px-2 py-1.5 text-center">0</td>
+              <td class="px-2 py-1.5 text-center">0</td>
+              <td class="px-2 py-1.5 text-center">0</td>
+              <td class="px-2 py-1.5 text-center">0</td>
+              <td class="px-2 py-1.5 text-right">46990</td>
+              <td class="px-2 py-1.5 text-right">48233</td>
+              <td class="px-2 py-1.5 text-right">49291</td>
+              <td class="px-2 py-1.5 text-right">28314</td>
+              <td class="px-2 py-1.5 text-right">28959</td>
+              <td class="px-2 py-1.5 text-right">29547</td>
+              <td class="px-2 py-1.5 text-right">2000</td>
+              <td class="px-2 py-1.5 text-right">2019</td>
+              <td class="px-2 py-1.5 text-right">1200</td>
+              <td class="px-2 py-1.5 text-right">1100</td>
+              <td class="px-2 py-1.5 text-right">1069</td>
+              <td class="px-2 py-1.5 text-right">1000</td>
+              <td class="px-2 py-1.5 text-center text-emerald-300 font-bold bg-emerald-900/20">0</td>
+            </tr>
+            <tr class="text-slate-300 hover:bg-slate-700/30">
+              <td class="px-2 py-1.5 text-indigo-300 sticky left-0 bg-slate-800">5</td>
+              <td class="px-2 py-1.5 text-right">50000</td>
+              <td class="px-2 py-1.5 text-center">2</td>
+              <td class="px-2 py-1.5 text-center">2</td>
+              <td class="px-2 py-1.5 text-center">2</td>
+              <td class="px-2 py-1.5 text-center">37</td>
+              <td class="px-2 py-1.5 text-center">0</td>
+              <td class="px-2 py-1.5 text-center">0</td>
+              <td class="px-2 py-1.5 text-center">0</td>
+              <td class="px-2 py-1.5 text-center">0</td>
+              <td class="px-2 py-1.5 text-center">0</td>
+              <td class="px-2 py-1.5 text-center">0</td>
+              <td class="px-2 py-1.5 text-right">3913</td>
+              <td class="px-2 py-1.5 text-right">3102</td>
+              <td class="px-2 py-1.5 text-right">689</td>
+              <td class="px-2 py-1.5 text-right">0</td>
+              <td class="px-2 py-1.5 text-right">0</td>
+              <td class="px-2 py-1.5 text-right">0</td>
+              <td class="px-2 py-1.5 text-right">2000</td>
+              <td class="px-2 py-1.5 text-right">0</td>
+              <td class="px-2 py-1.5 text-right">0</td>
+              <td class="px-2 py-1.5 text-right">0</td>
+              <td class="px-2 py-1.5 text-right">0</td>
+              <td class="px-2 py-1.5 text-right">0</td>
+              <td class="px-2 py-1.5 text-center text-emerald-300 font-bold bg-emerald-900/20">0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-3 flex flex-wrap gap-2 text-[10px] text-slate-500">
+        <span class="bg-indigo-900/30 text-indigo-300 px-2.5 py-1 rounded-full border border-indigo-800/50">ID: dropped during preprocessing</span>
+        <span class="bg-amber-900/30 text-amber-300 px-2.5 py-1 rounded-full border border-amber-800/50">Target (default): 1 = default, 0 = non-default</span>
+        <span class="bg-cyan-900/30 text-cyan-300 px-2.5 py-1 rounded-full border border-cyan-800/50">PAY_X: -1=pay duly, 0=revolving, 1=1 month delay...</span>
+      </div>
+    </div>
+
+    <!-- ===== SETUP SECTION ===== -->
+    <div class="mb-16">
+      <div class="flex items-center gap-4 mb-5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 text-white flex items-center justify-center text-sm font-bold shadow-lg shadow-emerald-900/30">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-100 tracking-tight">Setup</h2>
+          <p class="text-sm text-slate-400">Data acquisition, environment, and version control</p>
+        </div>
+        <div class="ml-auto">
+          <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-emerald-900/40 text-emerald-300 border border-emerald-700/50">✓ 7/7 complete</span>
+        </div>
+      </div>
+      <div class="bg-slate-800/80 rounded-2xl border border-slate-700 p-5">
+        <div class="grid md:grid-cols-4 gap-x-6 gap-y-3 text-sm">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-sky-900/30 text-sky-300 flex items-center justify-center text-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zM12 18v-6m-3 3h6"/></svg>
+            </span>
+            <span class="text-slate-400">Notebook setup <span class="text-slate-400 text-xs">training.ipynb</span></span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-sky-900/30 text-sky-300 flex items-center justify-center text-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            </span>
+            <span class="text-slate-400">Download dataset from UCI <span class="text-slate-400 text-xs">(30k × 25)</span></span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-sky-900/30 text-sky-300 flex items-center justify-center text-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            </span>
+            <span class="text-slate-400">split_data.py → <span class="text-slate-400 text-xs">train/val/test (60/20/20)</span></span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-sky-900/30 text-sky-300 flex items-center justify-center text-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </span>
+            <span class="text-slate-400">Identify target <span class="text-slate-400 text-xs">= default payment next month</span></span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-sky-900/30 text-sky-300 flex items-center justify-center text-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            </span>
+            <span class="text-slate-400">Install dependencies <span class="text-slate-400 text-xs">(seaborn, etc.)</span></span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-sky-900/30 text-sky-300 flex items-center justify-center text-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </span>
+            <span class="text-slate-400">MLflow config <span class="text-slate-400 text-xs">(~/.mlflow/config)</span></span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-sky-900/30 text-sky-300 flex items-center justify-center text-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+            </span>
+            <span class="text-slate-400">Git save <span class="text-slate-400 text-xs">git add . && git commit -m "initial"</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== NOTEBOOK SECTION ===== -->
+    <div class="mb-16">
+      <div class="flex items-center gap-4 mb-5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-sm font-bold shadow-lg shadow-amber-900/30">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        </div>
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-100 tracking-tight">Notebook</h2>
+          <p class="text-sm text-slate-400">training.ipynb — cells and preprocessing</p>
+        </div>
+        <div class="ml-auto">
+          <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-amber-900/40 text-amber-300 border border-amber-700/50">In progress</span>
+        </div>
+      </div>
+
+      <div class="bg-slate-800/80 rounded-2xl border border-slate-700 p-5 mb-5">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">6 Cells</span>
+          <span class="w-px h-3 bg-slate-600"></span>
+          <span class="text-xs text-slate-500">Imports through training loop</span>
+        </div>
+        <div class="grid md:grid-cols-3 gap-3">
+          <div class="flex items-start gap-3 bg-slate-700/50 rounded-xl p-3.5 border border-slate-600">
+            <span class="w-6 h-6 rounded-lg bg-slate-700 border border-slate-600 text-slate-400 flex items-center justify-center text-xs font-bold shrink-0">1</span>
+            <div>
+              <div class="text-sm font-medium text-slate-200">Imports + Setup</div>
+              <div class="text-xs text-slate-400 mt-0.5">torch, sklearn, mlflow, etc.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 bg-slate-700/50 rounded-xl p-3.5 border border-slate-600">
+            <span class="w-6 h-6 rounded-lg bg-slate-700 border border-slate-600 text-slate-400 flex items-center justify-center text-xs font-bold shrink-0">2</span>
+            <div>
+              <div class="text-sm font-medium text-slate-200">Load CSV</div>
+              <div class="text-xs text-slate-400 mt-0.5">df.head(), shape (30k, 25)</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 bg-slate-700/50 rounded-xl p-3.5 border border-slate-600">
+            <span class="w-6 h-6 rounded-lg bg-slate-700 border border-slate-600 text-slate-400 flex items-center justify-center text-xs font-bold shrink-0">3</span>
+            <div>
+              <div class="text-sm font-medium text-slate-200">Target Distribution</div>
+              <div class="text-xs text-slate-400 mt-0.5">78% non-default / 22% default</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 bg-slate-700/50 rounded-xl p-3.5 border border-slate-600">
+            <span class="w-6 h-6 rounded-lg bg-slate-700 border border-slate-600 text-slate-400 flex items-center justify-center text-xs font-bold shrink-0">4</span>
+            <div>
+              <div class="text-sm font-medium text-slate-200">Preprocessing</div>
+              <div class="text-xs text-slate-400 mt-0.5">Load splits → drop ID → scale → tensors (23 features)</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 bg-slate-700/50 rounded-xl p-3.5 border border-slate-600">
+            <span class="w-6 h-6 rounded-lg bg-slate-700 border border-slate-600 text-slate-400 flex items-center justify-center text-xs font-bold shrink-0">5</span>
+            <div>
+              <div class="text-sm font-medium text-slate-200">MLP Class</div>
+              <div class="text-xs text-slate-400 mt-0.5">Configurable init, dropout, BN — 13,441 params</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 bg-slate-700/50 rounded-xl p-3.5 border border-slate-600">
+            <span class="w-6 h-6 rounded-lg bg-slate-700 border border-slate-600 text-slate-400 flex items-center justify-center text-xs font-bold shrink-0">6</span>
+            <div>
+              <div class="text-sm font-medium text-slate-200">train_model()</div>
+              <div class="text-xs text-slate-400 mt-0.5">Train/val loop + early stopping + AUC logging</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TRAINING PROCESS ===== -->
+    <div class="mb-16">
+      <div class="flex items-center gap-4 mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white flex items-center justify-center text-lg font-bold shadow-lg shadow-sky-900/30 ring-4 ring-sky-900/30">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-100 tracking-tight">Training Process</h2>
+          <p class="text-sm text-slate-400">How raw data becomes a trained model — step by step</p>
+        </div>
+      </div>
+
+      <div class="space-y-5">
+
+        <!-- Step 1 -->
+        <div class="flex items-start gap-5">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-400 to-sky-600 text-white flex items-center justify-center text-xl font-bold shadow-md shrink-0 hidden md:flex">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+          </div>
+          <div class="flex-1 bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-8 h-8 rounded-xl bg-sky-900/30 text-sky-400 flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+              </span>
+              <div>
+                <div class="font-bold text-slate-100 text-base">Data Preprocessing</div>
+                <div class="text-xs text-slate-400">Raw CSV → clean tensors</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+              <div class="bg-sky-900/30 rounded-lg px-3 py-2 text-sky-300 border border-sky-800/50"><span class="font-semibold block text-sky-200">Drop ID</span>Column removed</div>
+              <div class="bg-sky-900/30 rounded-lg px-3 py-2 text-sky-300 border border-sky-800/50"><span class="font-semibold block text-sky-200">StandardScaler</span>Fit train → transform all</div>
+              <div class="bg-sky-900/30 rounded-lg px-3 py-2 text-sky-300 border border-sky-800/50"><span class="font-semibold block text-sky-200">Tensor convert</span>torch.float32</div>
+              <div class="bg-sky-900/30 rounded-lg px-3 py-2 text-sky-300 border border-sky-800/50"><span class="font-semibold block text-sky-200">INPUT_SIZE</span>24 features</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="flex items-start gap-5">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-400 to-indigo-600 text-white flex items-center justify-center text-xl font-bold shadow-md shrink-0 hidden md:flex">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+          </div>
+          <div class="flex-1 bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-8 h-8 rounded-xl bg-indigo-900/30 text-indigo-400 flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </span>
+              <div>
+                <div class="font-bold text-slate-100 text-base">MLP Architecture</div>
+                <div class="text-xs text-slate-400">23 → 128 → 64 → 32 → 1</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs flex-wrap">
+              <span class="bg-slate-700/50 border border-slate-600 rounded-lg px-3 py-2 text-indigo-300 font-mono">Input(23)</span>
+              <span class="text-slate-500">→</span>
+              <span class="bg-slate-700/50 border border-slate-600 rounded-lg px-3 py-2 text-indigo-300">Linear 128</span>
+              <span class="text-slate-400 text-[10px] font-medium">BN·ReLU·Drop0.2</span>
+              <span class="text-slate-500">→</span>
+              <span class="bg-slate-700/50 border border-slate-600 rounded-lg px-3 py-2 text-indigo-300">Linear 64</span>
+              <span class="text-slate-400 text-[10px] font-medium">BN·ReLU·Drop0.2</span>
+              <span class="text-slate-500">→</span>
+              <span class="bg-slate-700/50 border border-slate-600 rounded-lg px-3 py-2 text-indigo-300">Linear 32</span>
+              <span class="text-slate-400 text-[10px] font-medium">BN·ReLU·Drop0.2</span>
+              <span class="text-slate-500">→</span>
+              <span class="bg-slate-700/50 border border-slate-600 rounded-lg px-3 py-2 text-indigo-300 font-mono">Linear(1)</span>
+              <span class="text-slate-500">→</span>
+              <span class="bg-violet-900/30 border border-violet-700/50 rounded-lg px-3 py-2 text-violet-300 font-semibold">Sigmoid</span>
+            </div>
+            <div class="mt-2 text-xs text-slate-400">
+              <span class="font-semibold text-slate-300">13,441</span> total parameters
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="flex items-start gap-5">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-400 to-violet-600 text-white flex items-center justify-center text-xl font-bold shadow-md shrink-0 hidden md:flex">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <div class="flex-1 bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-8 h-8 rounded-xl bg-violet-900/30 text-violet-400 flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </span>
+              <div>
+                <div class="font-bold text-slate-100 text-base">Training Loop</div>
+                <div class="text-xs text-slate-400">100 epochs · early stopping · AUC tracking</div>
+              </div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-4">
+              <div class="bg-gradient-to-br from-sky-900/30 to-sky-800/20 border border-sky-700/50 rounded-xl p-4">
+                <div class="text-xs font-semibold text-sky-400 uppercase tracking-wide mb-2">Config</div>
+                <div class="space-y-1.5 text-xs">
+                  <div class="flex justify-between"><span class="text-sky-300">Max epochs</span><span class="font-semibold text-sky-200">100</span></div>
+                  <div class="flex justify-between"><span class="text-sky-300">Batch size</span><span class="font-semibold text-sky-200">256</span></div>
+                  <div class="flex justify-between"><span class="text-sky-300">Early stop</span><span class="font-semibold text-sky-200">patience=10</span></div>
+                  <div class="flex justify-between"><span class="text-sky-300">Loss</span><span class="font-mono font-semibold text-sky-200">BCELoss</span></div>
+                </div>
+              </div>
+              <div class="bg-gradient-to-br from-emerald-900/30 to-emerald-800/20 border border-emerald-700/50 rounded-xl p-4">
+                <div class="text-xs font-semibold text-emerald-400 uppercase tracking-wide mb-2">Each Epoch</div>
+                <div class="space-y-1.5 text-xs">
+                  <div class="flex items-center gap-2 text-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Train → forward · backward · step</div>
+                  <div class="flex items-center gap-2 text-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Validate → eval mode · no grad</div>
+                  <div class="flex items-center gap-2 text-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Log: train loss · val loss · AUC</div>
+                </div>
+              </div>
+              <div class="bg-gradient-to-br from-violet-900/30 to-violet-800/20 border border-violet-700/50 rounded-xl p-4">
+                <div class="text-xs font-semibold text-violet-400 uppercase tracking-wide mb-2">Output</div>
+                <div class="space-y-1.5 text-xs">
+                  <div class="flex items-center gap-2 text-violet-300"><span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>Best model weights</div>
+                  <div class="flex items-center gap-2 text-violet-300"><span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>Loss + AUC history</div>
+                  <div class="flex items-center gap-2 text-violet-300"><span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>Logged to <span class="font-semibold text-indigo-300">MLflow</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== EXPERIMENTS SECTION ===== -->
+    <div class="mb-16">
+      <div class="flex items-center gap-4 mb-5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-violet-400 to-purple-600 text-white flex items-center justify-center text-sm font-bold shadow-lg shadow-violet-900/30">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+        </div>
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-100 tracking-tight">Experiments</h2>
+          <p class="text-sm text-slate-400">4 systematic comparisons to find the best model</p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4 mb-4">
+
+        <!-- E1 -->
+        <div class="bg-slate-800/80 border-2 border-emerald-700/50 rounded-2xl p-6 relative">
+          <div class="absolute -top-3 -right-3 bg-emerald-600 text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-lg">✓ COMPLETE</div>
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-900/40 text-emerald-300 flex items-center justify-center text-base font-bold border-2 border-emerald-700/50">E1</div>
+            <div class="flex-1">
+              <div class="flex items-center gap-2">
+                <h3 class="text-base font-bold text-slate-100">Weight Initialization</h3>
+                <span class="text-xs bg-emerald-900/40 text-emerald-300 px-2.5 py-0.5 rounded-full font-medium">done</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5">Only swap init method — everything else identical</p>
+            </div>
+            <div class="text-right text-xs">
+              <span class="text-slate-400">Winner</span>
+              <div class="text-base font-bold text-emerald-300">Xavier</div>
+              <div class="text-emerald-400">+0.0019 AUC</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-3 text-sm">
+            <div class="bg-slate-700/50 border border-slate-600 rounded-xl px-4 py-3">
+              <div class="flex items-center justify-between"><span class="font-medium text-slate-300">default</span><span class="text-emerald-400">81.35%</span></div>
+              <div class="flex items-center justify-between text-xs text-slate-400 mt-0.5"><span>AUC 0.768</span></div>
+            </div>
+            <div class="bg-emerald-900/30 border-2 border-emerald-700/50 rounded-xl px-4 py-3">
+              <div class="flex items-center justify-between"><span class="font-bold text-emerald-200">xavier</span><span class="text-emerald-300 font-bold">81.37%</span></div>
+              <div class="flex items-center justify-between text-xs text-emerald-400 mt-0.5"><span>AUC 0.770 ← best</span></div>
+            </div>
+            <div class="bg-slate-700/50 border border-slate-600 rounded-xl px-4 py-3">
+              <div class="flex items-center justify-between"><span class="font-medium text-slate-300">he</span><span class="text-emerald-400">81.35%</span></div>
+              <div class="flex items-center justify-between text-xs text-slate-400 mt-0.5"><span>AUC 0.768</span></div>
+            </div>
+          </div>
+          <div class="mt-3 bg-gradient-to-r from-amber-900/30 to-amber-800/20 border border-amber-700/50 rounded-xl px-5 py-4 text-amber-200">
+            <div class="flex items-start gap-3">
+              <div class="w-0.5 h-full bg-amber-500 rounded-full shrink-0 mt-0.5"></div>
+              <div class="space-y-2 text-xs leading-relaxed">
+                <p><span class="font-semibold text-amber-300">Design:</span> Everything kept identical — adam, lr=0.001, dropout=0.2, batchnorm=true, same architecture. Only the weight init method was swapped.</p>
+                <p><span class="font-semibold text-amber-300">Result:</span> All three scored ~81.3% because BatchNorm reduced init sensitivity. Xavier barely won +0.0019 AUC.</p>
+                <p class="mt-1.5 pt-1.5 border-t border-amber-700/40"><span class="font-semibold text-amber-300">Recall alert:</span> Accuracy looks good (81%) but recall is only 0.345 — meaning the model misses most actual defaults.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- E2 -->
+        <div class="bg-slate-800/80 border-2 border-amber-700/50 rounded-2xl p-6 relative">
+          <div class="absolute -top-3 -right-3 bg-amber-600 text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-lg">✓ COMPLETE</div>
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-900/40 text-amber-300 flex items-center justify-center text-base font-bold border-2 border-amber-700/50">E2</div>
+            <div class="flex-1">
+              <div class="flex items-center gap-2">
+                <h3 class="text-base font-bold text-slate-100">Optimizer Comparison</h3>
+                <span class="text-xs bg-amber-900/40 text-amber-300 px-2.5 py-0.5 rounded-full font-medium">done</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5">Adam vs SGD vs RMSProp vs AdamW</p>
+            </div>
+            <div class="text-right text-xs">
+              <span class="text-slate-400">Winner</span>
+              <div class="text-base font-bold text-amber-300">Adam</div>
+              <div class="text-amber-400">AUC 0.772</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-4 gap-3 text-sm">
+            <div class="bg-amber-900/30 border-2 border-amber-700/50 rounded-xl px-4 py-3">
+              <div class="flex items-center justify-between"><span class="font-bold text-amber-200">Adam</span><span class="text-amber-300 font-bold">81.45%</span></div>
+              <div class="flex items-center justify-between text-xs text-amber-400 mt-0.5"><span>AUC 0.772 ← best</span></div>
+            </div>
+            <div class="bg-slate-700/50 border border-slate-600 rounded-xl px-4 py-3">
+              <div class="flex items-center justify-between"><span class="font-medium text-slate-300">SGD</span><span class="text-emerald-400">81.33%</span></div>
+              <div class="flex items-center justify-between text-xs text-slate-400 mt-0.5"><span>AUC 0.761</span></div>
+            </div>
+            <div class="bg-slate-700/50 border border-slate-600 rounded-xl px-4 py-3">
+              <div class="flex items-center justify-between"><span class="font-medium text-slate-300">RMSProp</span><span class="text-emerald-400">81.40%</span></div>
+              <div class="flex items-center justify-between text-xs text-slate-400 mt-0.5"><span>AUC 0.765</span></div>
+            </div>
+            <div class="bg-slate-700/50 border border-slate-600 rounded-xl px-4 py-3">
+              <div class="flex items-center justify-between"><span class="font-medium text-slate-300">AdamW</span><span class="text-emerald-400">81.35%</span></div>
+              <div class="flex items-center justify-between text-xs text-slate-400 mt-0.5"><span>AUC 0.767</span></div>
+            </div>
+          </div>
+          <div class="mt-3 bg-gradient-to-r from-amber-900/30 to-amber-800/20 border border-amber-700/50 rounded-xl px-5 py-4 text-amber-200">
+            <div class="flex items-start gap-3">
+              <div class="w-0.5 h-full bg-amber-500 rounded-full shrink-0 mt-0.5"></div>
+              <div class="space-y-2 text-xs leading-relaxed">
+                <p><span class="font-semibold text-amber-300">Design:</span> All optimizers tested with same xavier init, batch=256, dropout=0.2, batchnorm=true.</p>
+                <p><span class="font-semibold text-amber-300">Result:</span> Adam won with AUC 0.772 (+0.007 over SGD). Adam converged in just 16 epochs vs SGD's 100.</p>
+                <p class="mt-1.5 pt-1.5 border-t border-amber-700/40"><span class="font-semibold text-amber-300">Takeaway:</span> Adam is the clear winner — faster convergence and better AUC.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- E3 -->
+        <div class="bg-slate-800/80 border-2 border-rose-700/50 rounded-2xl p-6 relative">
+          <div class="absolute -top-3 -right-3 bg-rose-500 text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-lg">⟳ RERUN</div>
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-rose-900/40 text-rose-300 flex items-center justify-center text-base font-bold border-2 border-rose-700/50">E3</div>
+            <div class="flex-1">
+              <div class="flex items-center gap-2">
+                <h3 class="text-base font-bold text-slate-100">Regularization Techniques</h3>
+                <span class="text-xs bg-rose-900/40 text-rose-300 px-2.5 py-0.5 rounded-full font-medium">partial</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5">Dropout, BatchNorm, Weight Decay, Early Stopping</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-4 gap-3 text-sm">
+            <div class="bg-slate-700/50 border border-slate-600 rounded-xl px-4 py-3">
+              <div class="flex items-center justify-between"><span class="font-medium text-slate-300">Dropout</span><span class="text-slate-400">0.0 / 0.2 / 0.5</span></div>
+              <div class="flex items-center justify-between text-xs text-slate-500 mt-0.5"><span>needs re-run</span></div>
+            </div>
+            <div class="bg-slate-700/50 border border-slate-600 rounded-xl px-4 py-3">
+              <div class="flex items-center justify-between"><span class="font-medium text-slate-300">BatchNorm</span><span class="text-slate-400">on / off</span></div>
+              <div class="flex items-center justify-between text-xs text-slate-500 mt-0.5"><span>needs re-run</span></div>
+            </div>
+            <div class="bg-slate-700/50 border border-slate-600 rounded-xl px-4 py-3">
+              <div class="flex items-center justify-between"><span class="font-medium text-slate-300">Weight Decay</span><span class="text-slate-400">0 / 1e-4 / 1e-3</span></div>
+              <div class="flex items-center justify-between text-xs text-slate-500 mt-0.5"><span>needs re-run</span></div>
+            </div>
+            <div class="bg-slate-700/50 border border-slate-600 rounded-xl px-4 py-3">
+              <div class="flex items-center justify-between"><span class="font-medium text-slate-300">Early Stopping</span><span class="text-slate-400">patience=10</span></div>
+              <div class="flex items-center justify-between text-xs text-slate-500 mt-0.5"><span>needs re-run</span></div>
+            </div>
+          </div>
+          <div class="mt-3 bg-gradient-to-r from-amber-900/30 to-amber-800/20 border border-amber-700/50 rounded-xl px-5 py-4 text-amber-200">
+            <div class="flex items-start gap-3">
+              <div class="w-0.5 h-full bg-amber-500 rounded-full shrink-0 mt-0.5"></div>
+              <div class="space-y-2 text-xs leading-relaxed">
+                <p><span class="font-semibold text-amber-300">Design:</span> Regularization = preventing the model from just memorizing answers.</p>
+                <p><span class="font-semibold text-amber-300">Result:</span> Partial — only baseline (no reg) completed: AUC 0.760. Previous run crashed on dropout variants.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- E4 -->
+        <div class="bg-slate-800/80 border-2 border-slate-700/50 rounded-2xl p-6 relative">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-slate-900/40 text-slate-300 flex items-center justify-center text-base font-bold border-2 border-slate-700/50">E4</div>
+            <div class="flex-1">
+              <div class="flex items-center gap-2">
+                <h3 class="text-base font-bold text-slate-100">Hyperparameter Tuning</h3>
+                <span class="text-xs bg-slate-800 text-slate-400 px-2.5 py-0.5 rounded-full font-medium">next</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5">Learning rate, batch size, hidden layers — grid search</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-4 gap-3 text-sm">
+            <div class="bg-slate-700/50 border border-slate-600 rounded-xl px-4 py-3">
+              <div class="flex items-center justify-between"><span class="font-medium text-slate-300">Learning Rate</span><span class="text-slate-400">0.01 / 0.001 / 1e-4</span></div>
+              <div class="flex items-center justify-between text-xs text-slate-500 mt-0.5"><span></span></div>
+            </div>
+            <div class="bg-slate-700/50 border border-slate-600 rounded-xl px-4 py-3">
+              <div class="flex items-center justify-between"><span class="font-medium text-slate-300">Batch Size</span><span class="text-slate-400">64 / 128 / 256</span></div>
+              <div class="flex items-center justify-between text-xs text-slate-500 mt-0.5"><span></span></div>
+            </div>
+            <div class="bg-slate-700/50 border border-slate-600 rounded-xl px-4 py-3">
+              <div class="flex items-center justify-between"><span class="font-medium text-slate-300">Hidden Layers</span><span class="text-slate-400">[2] / [3] / [4]</span></div>
+              <div class="flex items-center justify-between text-xs text-slate-500 mt-0.5"><span></span></div>
+            </div>
+            <div class="bg-slate-700/50 border border-slate-600 rounded-xl px-4 py-3">
+              <div class="flex items-center justify-between"><span class="font-medium text-slate-300">Grid Search</span><span class="text-slate-400">3×3×3 = 27 runs</span></div>
+              <div class="flex items-center justify-between text-xs text-slate-500 mt-0.5"><span></span></div>
+            </div>
+          </div>
+          <div class="mt-3 bg-gradient-to-r from-amber-900/30 to-amber-800/20 border border-amber-700/50 rounded-xl px-5 py-4 text-amber-200">
+            <div class="flex items-start gap-3">
+              <div class="w-0.5 h-full bg-amber-500 rounded-full shrink-0 mt-0.5"></div>
+              <div class="space-y-2 text-xs leading-relaxed">
+                <p><span class="font-semibold text-amber-300">Design:</span> Hyperparameters = settings you choose before training. Grid search = try every combo to find the best recipe.</p>
+                <p><span class="font-semibold text-amber-300">Result:</span> Pending — uses xavier init, adam, dropout=0.2</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-4 flex flex-wrap gap-3 text-sm">
+        <div class="bg-slate-700/50 rounded-xl px-4 py-2.5 text-slate-400 flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span> Best model → save model.pth + scaler.pkl
+        </div>
+        <div class="bg-slate-700/50 rounded-xl px-4 py-2.5 text-slate-400 flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span> Evaluate on test set (AUC, F1, confusion matrix)
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MLFLOW SECTION ===== -->
+    <div class="mb-16">
+      <div class="flex items-center gap-4 mb-5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-red-400 to-rose-600 text-white flex items-center justify-center text-sm font-bold shadow-lg shadow-rose-900/30">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+        </div>
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-100 tracking-tight">MLflow Tracking</h2>
+          <p class="text-sm text-slate-400">Experiment metrics logged to <a href="http://localhost:5000" target="_blank" class="text-indigo-400 hover:text-indigo-300 underline underline-offset-2">localhost:5000</a></p>
+        </div>
+      </div>
+
+      <div class="bg-slate-800/80 rounded-2xl border border-slate-700 p-5">
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="bg-gradient-to-br from-sky-900/30 to-sky-800/20 border border-sky-700/50 rounded-xl p-4 text-center">
+            <div class="text-xs font-semibold text-sky-400 uppercase tracking-wide mb-1">Accuracy</div>
+            <div class="text-2xl font-extrabold text-sky-300">81.37%</div>
+            <div class="text-[10px] text-sky-400 mt-0.5">Looks good on paper</div>
+          </div>
+          <div class="bg-gradient-to-br from-violet-900/30 to-violet-800/20 border border-violet-700/50 rounded-xl p-4 text-center">
+            <div class="text-xs font-semibold text-violet-400 uppercase tracking-wide mb-1">AUC</div>
+            <div class="text-2xl font-extrabold text-violet-300">0.770</div>
+            <div class="text-[10px] text-violet-400 mt-0.5">Better than random (0.5)</div>
+          </div>
+          <div class="bg-gradient-to-br from-amber-900/30 to-amber-800/20 border border-amber-700/50 rounded-xl p-4 text-center">
+            <div class="text-xs font-semibold text-amber-400 uppercase tracking-wide mb-1">Recall</div>
+            <div class="text-2xl font-extrabold text-amber-300">0.345</div>
+            <div class="text-[10px] text-amber-400 mt-0.5">
+              <svg class="w-3 h-3 inline-block -mt-0.5 mr-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.072 16.5c-.77.833.192 2.5 1.732 2.5z"/></svg>
+              Only catches 34/100 defaults
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 bg-amber-900/30 border border-amber-700/50 rounded-xl px-5 py-4 text-xs text-amber-200">
+          <div class="flex items-start gap-3">
+            <div class="w-0.5 h-24 bg-amber-500 rounded-full shrink-0 mt-0.5"></div>
+            <div>
+              <p><span class="font-semibold text-amber-300">FucheAI:</span> Imagine a fire alarm that's quiet 81% of the time (good!), but only rings for 34 out of 100 real fires. The other 66 fires? Silence. That's our <span class="font-semibold">recall</span> problem — caused by <span class="font-semibold">class imbalance</span> (only 22% of people actually default).</p>
+              <p class="mt-2"><span class="font-semibold text-amber-300">Next steps:</span> We'll try oversampling, class weights, and threshold tuning to wake up that alarm.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-3 flex items-center gap-2 text-[10px] text-slate-400 bg-slate-700/50 rounded-lg px-4 py-2.5">
+          <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+          All 3 runs logged with params (init, lr, dropout) + metrics (accuracy, auc, recall, precision, f1)
+        </div>
+
+        <div class="mt-3 bg-gradient-to-r from-slate-800/50 to-slate-700/30 border border-slate-700 rounded-xl px-5 py-4">
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2">How to run MLflow</div>
+          <div class="grid md:grid-cols-2 gap-3 text-xs">
+            <div class="bg-slate-800/80 border border-slate-700 rounded-lg px-4 py-3">
+              <div class="font-medium text-slate-200 mb-1">Configure tracking</div>
+              <code class="block bg-slate-800 text-slate-200 rounded-md px-3 py-2 text-[10px] font-mono leading-relaxed">
+                export MLFLOW_TRACKING_URI=sqlite:///mlflow.db<br />
+                # or set in code:<br />
+                mlflow.set_tracking_uri("sqlite:///mlflow.db")
+              </code>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700 rounded-lg px-4 py-3">
+              <div class="font-medium text-slate-200 mb-1">Launch dashboard</div>
+              <code class="block bg-slate-800 text-slate-200 rounded-md px-3 py-2 text-[10px] font-mono">
+                mlflow ui --host 0.0.0.0 --port 5000
+              </code>
+              <div class="text-slate-400 mt-1.5">
+                Opens MLflow UI → <a href="http://localhost:5000" target="_blank" class="text-indigo-400 hover:text-indigo-300 underline underline-offset-2">http://localhost:5000</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DEPLOY SECTION ===== -->
+    <div class="mb-16">
+      <div class="flex items-center gap-4 mb-5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-slate-300 to-slate-500 text-white flex items-center justify-center text-sm font-bold shadow-lg shadow-slate-900/30">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/></svg>
+        </div>
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-400 tracking-tight">Deploy</h2>
+          <p class="text-sm text-slate-400">FastAPI + Streamlit + Docker — after all experiments</p>
+        </div>
+        <div class="ml-auto">
+          <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700">○ Pending</span>
+        </div>
+      </div>
+
+      <div class="bg-slate-800/80 rounded-2xl border border-slate-700 p-5">
+        <div class="grid md:grid-cols-5 gap-3 text-sm">
+          <div class="flex items-center gap-3 bg-slate-700/50 rounded-xl px-4 py-3">
+            <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            <span class="text-slate-400">model.pth / scaler.pkl / config.json</span>
+          </div>
+          <div class="flex items-center gap-3 bg-sky-900/30 rounded-xl px-4 py-3 border border-sky-800/50">
+            <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <span class="text-sky-300 font-medium">app.py (FastAPI)</span>
+            <span class="text-sky-400">POST /predict</span>
+          </div>
+          <div class="flex items-center gap-3 bg-emerald-900/30 rounded-xl px-4 py-3 border border-emerald-800/50">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm0 8a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1v-2zm0 8a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1v-2z"/></svg>
+            <span class="text-emerald-300 font-medium">dashboard.py</span>
+            <span class="text-emerald-400">Streamlit</span>
+          </div>
+          <div class="flex items-center gap-3 bg-slate-700/50 rounded-xl px-4 py-3">
+            <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            <span class="text-slate-400">Dockerfiles</span>
+          </div>
+          <div class="flex items-center gap-3 bg-indigo-900/30 rounded-xl px-4 py-3 border border-indigo-800/50">
+            <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+            <span class="text-indigo-300 font-medium">docker-compose.yml</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-3 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 shadow-sm">
+        <div class="flex items-center justify-between px-4 py-2.5 bg-slate-800 border-b border-slate-700">
+          <div class="flex items-center gap-2">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="#099cec"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></svg>
+            <span class="text-xs font-semibold text-slate-200 uppercase tracking-wide">Docker Commands</span>
+          </div>
+          <span class="text-[10px] text-slate-400">docker-compose.yml</span>
+        </div>
+        <pre class="text-[12px] leading-relaxed p-4 overflow-x-auto text-slate-200 font-mono">
+<span class="text-slate-400"># ── Build & run all services ──</span>
+<span class="text-green-400">docker compose up --build</span>
+
+<span class="text-slate-400"># ── Run in detached mode ──</span>
+<span class="text-green-400">docker compose up -d --build</span>
+
+<span class="text-slate-400"># ── Stop & remove containers ──</span>
+<span class="text-green-400">docker compose down</span>
+
+<span class="text-slate-400"># ── Run individual services ──</span>
+<span class="text-green-400">docker compose up fastapi -d</span>
+<span class="text-green-400">docker compose up streamlit -d</span>
+
+<span class="text-slate-400"># ── View logs ──</span>
+<span class="text-green-400">docker compose logs -f</span>
+
+<span class="text-slate-400"># ── Run without Docker (dev) ──</span>
+<span class="text-yellow-400">uvicorn app:app --host 0.0.0.0 --port 8000 --reload</span>
+<span class="text-yellow-400">streamlit run dashboard.py --server.port 8501</span>
+        </pre>
+      </div>
+    </div>
+
+    <!-- ===== POST-TRAINING ARTIFACTS ===== -->
+    <div class="mb-16">
+      <div class="flex items-center gap-4 mb-5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 text-white flex items-center justify-center text-sm font-bold shadow-lg shadow-amber-900/30">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        </div>
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-100 tracking-tight">Post-Training Artifacts</h2>
+          <p class="text-sm text-slate-400">What the training produces and how they're used downstream</p>
+        </div>
+      </div>
+
+      <!-- Artifact cards -->
+      <div class="grid md:grid-cols-3 gap-4 mb-6">
+        <div class="bg-slate-800/80 rounded-2xl border-2 border-sky-700/50 p-5">
+          <div class="flex items-center gap-3 mb-3">
+            <svg class="w-8 h-8 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            <div>
+              <div class="text-base font-bold text-sky-300 font-mono">model.pth</div>
+              <div class="text-xs text-sky-400">PyTorch state_dict</div>
+            </div>
+          </div>
+          <div class="text-xs text-slate-400 space-y-1.5">
+            <p><span class="font-semibold text-slate-300">What:</span> Trained MLP weights — 13,441 params</p>
+            <p><span class="font-semibold text-slate-300">Used by:</span> <code class="text-sky-300 bg-sky-900/30 px-1 rounded">app.py</code> — <code class="text-sky-300">torch.load()</code> → <code class="text-sky-300">model.eval()</code></p>
+            <p><span class="font-semibold text-slate-300">Format:</span> Binary serialized tensors</p>
+          </div>
+        </div>
+
+        <div class="bg-slate-800/80 rounded-2xl border-2 border-emerald-700/50 p-5">
+          <div class="flex items-center gap-3 mb-3">
+            <svg class="w-8 h-8 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+            <div>
+              <div class="text-base font-bold text-emerald-300 font-mono">scaler.pkl</div>
+              <div class="text-xs text-emerald-400">Pickled StandardScaler</div>
+            </div>
+          </div>
+          <div class="text-xs text-slate-400 space-y-1.5">
+            <p><span class="font-semibold text-slate-300">What:</span> Fitted scaler — mean/std per feature from training set</p>
+            <p><span class="font-semibold text-slate-300">Used by:</span> <code class="text-emerald-300 bg-emerald-900/30 px-1 rounded">app.py</code> — <code class="text-emerald-300">pickle.load()</code> → <code class="text-emerald-300">scaler.transform()</code></p>
+            <p><span class="font-semibold text-slate-300">Why:</span> Must scale inference data exactly like training data</p>
+          </div>
+        </div>
+
+        <div class="bg-slate-800/80 rounded-2xl border-2 border-violet-700/50 p-5">
+          <div class="flex items-center gap-3 mb-3">
+            <svg class="w-8 h-8 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"/></svg>
+            <div>
+              <div class="text-base font-bold text-violet-300 font-mono">model_config.json</div>
+              <div class="text-xs text-violet-400">JSON architecture config</div>
+            </div>
+          </div>
+          <div class="text-xs text-slate-400 space-y-1.5">
+            <p><span class="font-semibold text-slate-300">What:</span> Input size, hidden layers, dropout, batchnorm flags</p>
+            <p><span class="font-semibold text-slate-300">Used by:</span> <code class="text-violet-300 bg-violet-900/30 px-1 rounded">app.py</code> — <code class="text-violet-300">json.load()</code> → reconstruct MLP</p>
+            <p><span class="font-semibold text-slate-300">Why:</span> Model class needs config before loading weights</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inference Flow Diagram -->
+      <div class="bg-slate-800/80 rounded-2xl border border-slate-700 p-5">
+        <div class="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-4">Inference Flow — How artifacts serve predictions</div>
+
+        <!-- Flow boxes -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-sm items-center">
+          <div class="bg-gradient-to-br from-sky-900/30 to-sky-800/20 border border-sky-700/50 rounded-xl px-4 py-4 text-center">
+            <div class="text-lg mb-1">📥</div>
+            <div class="text-xs font-semibold text-sky-300">Raw Input</div>
+            <div class="text-[10px] text-sky-400 mt-1">23 customer features<br/>from request body</div>
+          </div>
+          <div class="flex justify-center">
+            <svg class="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+          </div>
+          <div class="bg-gradient-to-br from-amber-900/30 to-amber-800/20 border border-amber-700/50 rounded-xl px-4 py-4 text-center">
+            <div class="text-lg mb-1">⚖️</div>
+            <div class="text-xs font-semibold text-amber-300">Scale</div>
+            <div class="text-[10px] text-amber-400 mt-1"><code class="text-amber-300">scaler.transform()</code><br/>normalize with fitted params</div>
+          </div>
+          <div class="flex justify-center">
+            <svg class="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+          </div>
+          <div class="bg-gradient-to-br from-violet-900/30 to-violet-800/20 border border-violet-700/50 rounded-xl px-4 py-4 text-center">
+            <div class="text-lg mb-1">🧠</div>
+            <div class="text-xs font-semibold text-violet-300">Predict</div>
+            <div class="text-[10px] text-violet-400 mt-1"><code class="text-violet-300">model()</code> forward pass<br/>→ probability</div>
+          </div>
+          <div class="flex justify-center">
+            <svg class="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+          </div>
+          <div class="bg-gradient-to-br from-emerald-900/30 to-emerald-800/20 border border-emerald-700/50 rounded-xl px-4 py-4 text-center">
+            <div class="text-lg mb-1">✅</div>
+            <div class="text-xs font-semibold text-emerald-300">Response</div>
+            <div class="text-[10px] text-emerald-400 mt-1"><code class="text-emerald-300">{probability, class}</code><br/>prob >= 0.5 → default</div>
+          </div>
+        </div>
+
+        <!-- Service mapping -->
+        <div class="mt-5 flex flex-wrap gap-3 text-xs">
+          <div class="bg-sky-900/30 border border-sky-800/50 rounded-lg px-4 py-2.5 text-sky-300">
+            <span class="font-semibold">FastAPI</span> — <code class="text-sky-200">app.py</code> uses all 3 artifacts at startup
+          </div>
+          <div class="bg-emerald-900/30 border border-emerald-800/50 rounded-lg px-4 py-2.5 text-emerald-300">
+            <span class="font-semibold">Streamlit</span> — <code class="text-emerald-200">dashboard.py</code> calls FastAPI for predictions
+          </div>
+          <div class="bg-indigo-900/30 border border-indigo-800/50 rounded-lg px-4 py-2.5 text-indigo-300">
+            <span class="font-semibold">Docker</span> — All 3 files baked into <code class="text-indigo-200">Dockerfile.fastapi</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SAVED FILES ===== -->
+    <div class="bg-slate-800/80 rounded-2xl border border-slate-700 p-6 mb-16">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-400 to-violet-500 text-white flex items-center justify-center text-sm font-bold shadow-lg shadow-indigo-900/30">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+        </div>
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-100 tracking-tight">Saved Files</h2>
+          <p class="text-sm text-slate-400">Project deliverables and artifacts</p>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-4 gap-6 text-sm">
+        <div>
+          <div class="text-xs font-semibold text-indigo-400 uppercase tracking-wide mb-3">docs/</div>
+          <div class="space-y-2">
+            <div class="flex items-center gap-2.5 text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>markdowns/</div>
+            <div class="flex items-center gap-2.5 text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>htmls/</div>
+          </div>
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-sky-400 uppercase tracking-wide mb-3">models/</div>
+          <div class="space-y-2">
+            <div class="flex items-center gap-2.5 text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>model.pth</div>
+            <div class="flex items-center gap-2.5 text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>scaler.pkl</div>
+            <div class="flex items-center gap-2.5 text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>model_config.json</div>
+          </div>
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-amber-400 uppercase tracking-wide mb-3">root/</div>
+          <div class="space-y-2">
+            <div class="flex items-center gap-2.5 text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>training.ipynb</div>
+            <div class="flex items-center gap-2.5 text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>app.py</div>
+            <div class="flex items-center gap-2.5 text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>dashboard.py</div>
+            <div class="flex items-center gap-2.5 text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>docker-compose.yml</div>
+            <div class="flex items-center gap-2.5 text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>requirements.txt</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-slate-700 mt-12 pt-8 text-center text-xs text-slate-500">
+      <span class="text-slate-500 font-medium">Credit Default Prediction</span>
+      <span class="mx-2">·</span>
+      Full Project Flow
+    </div>
+  </div>
+
+</body>
+</html>

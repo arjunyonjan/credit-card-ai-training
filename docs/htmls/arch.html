@@ -1,196 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Architecture — Credit Default ML Flow</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-    * { font-family: 'Inter', sans-serif; }
-    body { background: #f8fafc; }
-    .card { transition: all .2s; }
-    .card:hover { transform: translateY(-2px); }
-    .phase-connector { display: flex; justify-content: center; padding: 8px 0; color: #94a3b8; font-size: 18px; }
-  </style>
-</head>
-<body class="antialiased text-slate-700">
-
-<div class="max-w-5xl mx-auto px-4 py-12">
-
-  <div class="text-center mb-12">
-    <span class="text-xs font-semibold text-indigo-500 uppercase tracking-widest">Pipeline</span>
-    <h1 class="text-3xl font-bold text-slate-900 mt-1">Complete ML Flow</h1>
-    <p class="text-slate-400 mt-2 text-sm">6 phases — from data to deployment</p>
-  </div>
-
-  <div class="space-y-1 mb-12">
-
-    <!-- Phase 1: Data -->
-    <div class="bg-white border border-slate-200 rounded-xl p-5 card">
-      <div class="flex items-center gap-3 mb-3">
-        <span class="bg-emerald-100 text-emerald-600 text-xs font-bold px-2 py-0.5 rounded">PHASE 1</span>
-        <h2 class="font-semibold text-slate-900">Data</h2>
-      </div>
-      <div class="flex items-center gap-2 text-sm text-slate-600 flex-wrap">
-        <span class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">Kaggle / UCI</span>
-        <span class="text-slate-300">→</span>
-        <span class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">Excel → CSV</span>
-        <span class="text-slate-300">→</span>
-        <span class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">split_data.py</span>
-        <span class="text-slate-300">→</span>
-        <span class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">X_train / X_val / X_test</span>
-      </div>
-    </div>
-
-    <div class="phase-connector">▼</div>
-
-    <!-- Phase 2: EDA -->
-    <div class="bg-white border border-slate-200 rounded-xl p-5 card">
-      <div class="flex items-center gap-3 mb-3">
-        <span class="bg-emerald-100 text-emerald-600 text-xs font-bold px-2 py-0.5 rounded">PHASE 2</span>
-        <h2 class="font-semibold text-slate-900">EDA</h2>
-      </div>
-      <div class="grid grid-cols-3 gap-3 text-sm">
-        <div class="bg-emerald-50 rounded-lg px-3 py-2 text-emerald-700 text-center border border-emerald-100">✅ No missing values</div>
-        <div class="bg-amber-50 rounded-lg px-3 py-2 text-amber-700 text-center border border-amber-100">⚠️ 78% / 22% imbalanced</div>
-        <div class="bg-sky-50 rounded-lg px-3 py-2 text-sky-700 text-center border border-sky-100">★ PAY_0 = 0.32 correlation</div>
-      </div>
-      <div class="mt-2 text-xs text-slate-400">Output: use AUC metric, PAY features matter most</div>
-    </div>
-
-    <div class="phase-connector">▼</div>
-
-    <!-- Phase 3: Preprocess -->
-    <div class="bg-white border border-slate-200 rounded-xl p-5 card">
-      <div class="flex items-center gap-3 mb-3">
-        <span class="bg-emerald-100 text-emerald-600 text-xs font-bold px-2 py-0.5 rounded">PHASE 3</span>
-        <h2 class="font-semibold text-slate-900">Preprocess</h2>
-      </div>
-      <div class="flex items-center gap-2 text-sm text-slate-600 flex-wrap">
-        <span class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">StandardScaler</span>
-        <span class="text-slate-300">→</span>
-        <span class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">torch.float32 tensors</span>
-        <span class="text-slate-300 ml-2 text-xs text-slate-400">INPUT_SIZE = 24</span>
-      </div>
-    </div>
-
-    <div class="phase-connector">▼</div>
-
-    <!-- Phase 4: Model + Experiments -->
-    <div class="bg-white border border-slate-200 rounded-xl p-5 card">
-      <div class="flex items-center gap-3 mb-4">
-        <span class="bg-amber-100 text-amber-600 text-xs font-bold px-2 py-0.5 rounded">PHASE 4</span>
-        <h2 class="font-semibold text-slate-900">Model + Experiments</h2>
-        <span class="text-xs bg-amber-100 text-amber-600 px-2 py-0.5 rounded-full">active</span>
-      </div>
-
-      <!-- MLP arch -->
-      <div class="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-100 rounded-lg px-4 py-3 mb-4 text-sm text-indigo-800">
-        <span class="font-semibold">MLP:</span> Input(24) → Linear → ReLU → Dropout → Linear → ReLU → Dropout → Linear → Sigmoid
-      </div>
-
-      <!-- 4 experiments -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
-        <div class="bg-emerald-50 border border-emerald-100 rounded-lg px-3 py-2.5 text-center">
-          <div class="font-semibold text-emerald-700 text-xs uppercase tracking-wide">EXP 1 ✓</div>
-          <div class="text-emerald-600 mt-0.5">Weight Init</div>
-          <div class="text-[10px] text-emerald-400">default / xavier / he</div>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>MLflow Setup Notes</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body class="bg-gray-100 p-6">
+        <div class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-md">
+            <h1 class="text-2xl font-bold text-gray-800 mb-4">
+                MLflow Setup Steps
+            </h1>
+            <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                <li>
+                    Open your terminal in the `credit-default` project directory
+                </li>
+                <li>Run `mlflow ui` to start the MLflow tracking server</li>
+                <li>
+                    Access the UI at `http://127.0.0.1:5000` in your browser
+                </li>
+                <li>
+                    Ensure your `mlruns` directory exists for experiment
+                    tracking
+                </li>
+                <li>Use `mlflow run .` to execute experiments if needed</li>
+            </ol>
         </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-center text-slate-400">
-          <div class="font-semibold text-xs uppercase tracking-wide">EXP 2</div>
-          <div class="mt-0.5">Optimizer</div>
-          <div class="text-[10px]">Adam / SGD / RMSProp</div>
-        </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-center text-slate-400">
-          <div class="font-semibold text-xs uppercase tracking-wide">EXP 3</div>
-          <div class="mt-0.5">Regularization</div>
-          <div class="text-[10px]">Dropout / BN / Wt Decay</div>
-        </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-center text-slate-400">
-          <div class="font-semibold text-xs uppercase tracking-wide">EXP 4</div>
-          <div class="mt-0.5">Hyperparameter</div>
-          <div class="text-[10px]">lr / batch / layers</div>
-        </div>
-      </div>
-
-      <!-- MLflow -->
-      <div class="mt-3 flex items-center gap-2 text-sm">
-        <span class="bg-violet-50 border border-violet-200 rounded-lg px-3 py-1.5 text-violet-700 font-medium">MLflow :5000</span>
-        <span class="text-slate-400 text-xs">← logs all runs → pick best</span>
-      </div>
-    </div>
-
-    <div class="phase-connector">▼</div>
-
-    <!-- Phase 5: Export -->
-    <div class="bg-white border border-slate-200 rounded-xl p-5 card">
-      <div class="flex items-center gap-3 mb-3">
-        <span class="bg-slate-100 text-slate-400 text-xs font-bold px-2 py-0.5 rounded">PHASE 5</span>
-        <h2 class="font-semibold text-slate-400">Export</h2>
-      </div>
-      <div class="flex items-center gap-2 text-sm text-slate-400 flex-wrap">
-        <span class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">model.pth</span>
-        <span class="text-slate-300">→</span>
-        <span class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">scaler.pkl</span>
-        <span class="text-slate-300">→</span>
-        <span class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">model_config.json</span>
-      </div>
-    </div>
-
-    <div class="phase-connector">▼</div>
-
-    <!-- Phase 6: Deploy -->
-    <div class="bg-white border border-slate-200 rounded-xl p-5 card">
-      <div class="flex items-center gap-3 mb-3">
-        <span class="bg-slate-100 text-slate-400 text-xs font-bold px-2 py-0.5 rounded">PHASE 6</span>
-        <h2 class="font-semibold text-slate-400">Deploy</h2>
-      </div>
-      <div class="grid md:grid-cols-2 gap-4 text-sm">
-        <div class="bg-sky-50 border border-sky-100 rounded-lg px-4 py-3">
-          <div class="font-semibold text-sky-700">FastAPI :8000</div>
-          <div class="text-sky-600 text-xs mt-0.5">POST /predict ← features → prob + class</div>
-        </div>
-        <div class="bg-emerald-50 border border-emerald-100 rounded-lg px-4 py-3">
-          <div class="font-semibold text-emerald-700">Streamlit :8501</div>
-          <div class="text-emerald-600 text-xs mt-0.5">Form → API call → show result</div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- Summary in Nepali -->
-  <div class="bg-gradient-to-r from-slate-50 to-indigo-50 border border-slate-200 rounded-xl p-5 card">
-    <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-3">Summary (Nepali + English)</h3>
-    <div class="grid md:grid-cols-2 gap-4 text-sm">
-      <div class="space-y-1">
-        <div class="text-slate-500">1. डाटा डाउनलोड → 30,000 rows</div>
-        <div class="text-slate-500">2. डाटा सफा छ कि जाँच → ठिकै छ</div>
-        <div class="text-slate-500">3. 22% default rate</div>
-        <div class="text-slate-500">4. PAY_0 → strongest feature</div>
-        <div class="text-slate-500">5. 3 splits: train/val/test</div>
-        <div class="text-slate-500">6. Scaling + tensors</div>
-      </div>
-      <div class="space-y-1">
-        <div class="text-slate-500">7. MLP model (13k params)</div>
-        <div class="text-slate-500">8. 4 experiments</div>
-        <div class="text-slate-500">9. MLflow → best model</div>
-        <div class="text-slate-500">10. Save model.pkl + scaler</div>
-        <div class="text-slate-500">11. FastAPI API</div>
-        <div class="text-slate-500">12. Streamlit dashboard</div>
-      </div>
-    </div>
-    <div class="mt-3 flex gap-4 text-xs">
-      <span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full font-medium">✅ Steps 1-6 done</span>
-      <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full font-medium">⏳ Steps 7-9 active</span>
-      <span class="bg-slate-100 text-slate-400 px-3 py-1 rounded-full font-medium">📋 Steps 10-12 next</span>
-    </div>
-  </div>
-
-  <div class="border-t border-slate-200 mt-10 pt-6 text-center text-xs text-slate-400">
-    Credit Default Prediction — Complete ML Flow
-  </div>
-</div>
-</body>
+    </body>
 </html>

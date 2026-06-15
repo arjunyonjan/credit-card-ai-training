@@ -76,7 +76,7 @@
         <div>
           <span class="font-semibold text-slate-900">Weight Init</span>
           <span class="text-slate-500 ml-1">— Starting numbers before training.</span>
-          <div class="mt-2 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2 text-xs text-amber-700"><span class="font-medium">Child sense:</span> You're guessing a number. If you start with "1,000,000?" and the answer is 7, you'll never get there (too far). Start with "0.000001?" — useless. Start with a reasonable middle guess and you'll find 7 fast. Weight init picks that reasonable starting guess.</div>
+          <div class="mt-2 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2 text-xs text-amber-700"><svg class="w-3.5 h-3.5 inline-block -mt-0.5 mr-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg><span class="font-medium">FucheAI</span> You're guessing a number. If you start with "1,000,000?" and the answer is 7, you'll never get there (too far). Start with "0.000001?" — useless. Start with a reasonable middle guess and you'll find 7 fast. Weight init picks that reasonable starting guess.</div>
         </div>
       </div>
       <div class="bg-white border border-slate-200 rounded-xl p-5 flex items-start gap-4 card">
@@ -84,7 +84,7 @@
         <div>
           <span class="font-semibold text-slate-900">Xavier Init</span>
           <span class="text-slate-500 ml-1">— For tanh/sigmoid. Spreads weights so variance stays balanced.</span>
-          <div class="mt-2 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2 text-xs text-amber-700"><span class="font-medium">Child sense:</span> Sharing crayons equally — no one gets too many or too few. Every neuron starts fair.</div>
+          <div class="mt-2 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2 text-xs text-amber-700"><svg class="w-3.5 h-3.5 inline-block -mt-0.5 mr-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg><span class="font-medium">FucheAI</span> Sharing crayons equally — no one gets too many or too few. Every neuron starts fair.</div>
           <div class="mt-2 text-xs text-slate-400"><span class="font-medium text-slate-500">Story:</span> Xavier Glorot & Yoshua Bengio (2010) noticed signals fade in deep sigmoid nets. Fix: keep variance same going in and out.</div>
         </div>
       </div>
@@ -93,7 +93,7 @@
         <div>
           <span class="font-semibold text-slate-900">He Init</span>
           <span class="text-slate-500 ml-1">— For ReLU. Doubles variance because ReLU kills half the neurons.</span>
-          <div class="mt-2 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2 text-xs text-amber-700"><span class="font-medium">Child sense:</span> Half the class is sleeping. Teacher talks louder. He doubles weight knowing half the neurons are "asleep".</div>
+          <div class="mt-2 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2 text-xs text-amber-700"><svg class="w-3.5 h-3.5 inline-block -mt-0.5 mr-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg><span class="font-medium">FucheAI</span> Half the class is sleeping. Teacher talks louder. He doubles weight knowing half the neurons are "asleep".</div>
           <div class="mt-2 text-xs text-slate-400"><span class="font-medium text-slate-500">Story:</span> Kaiming He et al. (2015, same team as ResNet) found Xavier fails with ReLU. Fix: double the variance to compensate for dead neurons.</div>
         </div>
       </div>
@@ -102,7 +102,7 @@
         <div>
           <span class="font-semibold text-slate-900">BatchNorm</span>
           <span class="text-slate-500 ml-1">— Normalizes each batch. Makes init matter less.</span>
-          <div class="mt-2 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2 text-xs text-amber-700"><span class="font-medium">Child sense:</span> Before every class, the bell rings and everyone sits. BatchNorm resets each layer so it starts clean no matter how messy the previous layer was.</div>
+          <div class="mt-2 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2 text-xs text-amber-700"><svg class="w-3.5 h-3.5 inline-block -mt-0.5 mr-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg><span class="font-medium">FucheAI</span> Before every class, the bell rings and everyone sits. BatchNorm resets each layer so it starts clean no matter how messy the previous layer was.</div>
           <div class="mt-2 text-xs text-slate-400"><span class="font-medium text-slate-500">Story:</span> Sergey Ioffe & Christian Szegedy (Google, 2015) realized normalizing each batch makes deep nets train faster and care less about how you start.</div>
         </div>
       </div>

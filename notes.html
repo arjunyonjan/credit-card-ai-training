@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Setup Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-slate-100 to-slate-300 min-h-screen p-6 md:p-8 lg:p-12">
+
+  <div class="max-w-7xl w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200 mt-4 mb-8">
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-blue-600 to-purple-600 px-8 py-5 text-center md:text-left flex items-start justify-between gap-3">
+      <h1 class="text-2xl md:text-3xl font-bold text-white mb-1">Project Setup Guide</h1>
+      <p class="text-blue-100 text-sm max-w-lg opacity-90 ml-auto hidden md:block bg-black/20 px-4 py-2 rounded-full backdrop-blur-sm">MLflow & App Architecture Notes • 5-Minute Quick Reference</p>
+    </div>
+
+    <!-- MLflow Section -->
+    <div class="bg-white border-b border-slate-100 pb-8 pt-6 px-4 md:px-8 space-y-8">
+      <h2 class="text-lg font-bold text-slate-800 mb-3 flex items-center gap-2 pr-4 rounded-xl bg-gradient-to-r from-blue-50 to-purple-50 p-3 -mx-4 border-l-4 border-blue-600 w-full">
+        <span class="w-1 h-6 bg-blue-600 rounded"></span>
+        MLflow Setup Steps
+      </h2>
+
+      <!-- Step 1 -->
+      <div class="flex items-start gap-3 p-4 md:p-5 hover:bg-slate-50 transition-colors border-b border-slate-100 last:border-none">
+        <span class="flex-shrink-0 flex h-8 w-8 rounded-lg bg-gradient-to-br from-blue-600 to-purple-600 text-white font-bold items-center justify-center text-sm md:text-base shadow-md">1</span>
+        <div class="flex-grow space-y-2">
+          <p class="text-slate-700 font-medium leading-relaxed">Navigate to project directory using uv (no environment activation required)</p>
+          <code class="inline-block bg-gradient-to-r from-blue-50 to-purple-50 text-blue-800 px-4 py-2 rounded-lg md:px-6 md:py-3 font-mono text-sm border-l-4 border-slate-700 shadow-inner">cd /home/arjun/projects/credit-default</code>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="flex items-start gap-3 p-4 md:p-5 hover:bg-slate-50 transition-colors border-b border-slate-100 last:border-none">
+        <span class="flex-shrink-0 flex h-8 w-8 rounded-lg bg-gradient-to-br from-blue-600 to-purple-600 text-white font-bold items-center justify-center text-sm md:text-base shadow-md">2</span>
+        <div class="flex-grow space-y-3">
+          <p class="text-slate-700 font-medium leading-relaxed">Start the MLflow tracking server - Choose between uv run or manual activation</p>
+
+          <!-- Plans Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-gradient-to-r from-blue-50/60 to-purple-50/60 p-3 rounded-xl border border-slate-200">
+            <div class="flex flex-col gap-1.5 relative">
+              <span class="text-[9px] uppercase font-bold tracking-wider text-indigo-700 ml-2 bg-blue-100 px-2 py-0.5 rounded-full inline-block self-start w-max mb-[-4px] shadow-sm">Plan 1 (Recommended)</span>
+              <code class="bg-white border-l-3 border-purple-600 text-slate-800 font-mono text-sm tracking-wide hover:bg-blue-50 transition-colors px-2 py-1.5 rounded-md shadow-sm inline-block block w-full">uv run mlflow ui</code>
+            </div>
+
+            <div class="flex flex-col gap-1.5 relative">
+              <span class="text-[9px] uppercase font-bold tracking-wider text-indigo-700 ml-2 bg-purple-100 px-2 py-0.5 rounded-full inline-block self-start w-max mb-[-4px] shadow-sm">Plan 2 (Traditional)</span>
+              <div class="flex flex-col gap-1 mt-1">
+                <code class="bg-white border-l-3 border-indigo-600 text-slate-800 font-mono text-xs tracking-wide hover:bg-purple-50 transition-colors px-2 py-1 rounded-md shadow-sm inline-block block w-full">source .venv/bin/activate</code>
+                <div class="flex flex-col gap-[-3px] pt-[17.5px] ml-auto mr-4 text-left mt-[9px]">
+                  <span class="text-indigo-600 font-bold pl-2 pr-3 pb-1 leading-none select-none self-end w-max rounded-lg bg-purple-100 px-3 py-[-8px] border-l-4 border-indigo-600 shadow-sm ml-auto mr-[-9.5px] mt-[7.5px] -mt-[2px]">mlflow</span>
+                  <code class="bg-white text-slate-800 font-mono text-xs tracking-wide hover:bg-purple-50 transition-colors px-1 py-0 rounded-md shadow-sm inline-block block w-full ml-auto mr-4 mt-[-3.5px]">ui</code>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="flex items-start gap-3 p-4 md:p-5 hover:bg-slate-50 transition-colors border-b border-slate-100 last:border-none">
+        <span class="flex-shrink-0 flex h-8 w-8 rounded-lg bg-gradient-to-br from-blue-600 to-purple-600 text-white font-bold items-center justify-center text-sm md:text-base shadow-md">3</span>
+        <div class="flex-grow space-y-2">
+          <p class="text-slate-700 font-medium leading-relaxed">Access the MLflow UI in your browser - Type the URL directly after starting the server</p>
+          <code class="inline-block bg-gradient-to-r from-purple-50 to-blue-50 text-purple-800 px-4 py-2 rounded-lg md:px-6 md:py-3 font-mono text-sm border-l-4 border-indigo-700 shadow-inner">http://127.0.0.1:5000</code>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="flex items-start gap-3 p-4 md:p-5 hover:bg-slate-50 transition-colors border-b border-slate-100 last:border-none">
+        <span class="flex-shrink-0 flex h-8 w-8 rounded-lg bg-gradient-to-br from-blue-600 to-purple-600 text-white font-bold items-center justify-center text-sm md:text-base shadow-md">4</span>
+        <div class="flex-grow space-y-2">
+          <p class="text-slate-700 font-medium leading-relaxed">Ensure your mlruns directory exists for experiment tracking - Check this before running experiments</p>
+          <code class="inline-block bg-white border-l-3 border-blue-600 text-slate-800 px-4 py-2 rounded-lg md:px-5 md:py-1 font-mono text-sm shadow-inner">ls -la mlruns/</code>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="flex items-start gap-3 p-4 md:p-5 hover:bg-slate-50 transition-colors border-b border-slate-100 last:border-none">
+        <span class="flex-shrink-0 flex h-8 w-8 rounded-lg bg-gradient-to-br from-blue-600 to-purple-600 text-white font-bold items-center justify-center text-sm md:text-base shadow-md">5</span>
+        <div class="flex-grow space-y-3">
+          <p class="text-slate-700 font-medium leading-relaxed">Execute experiments if needed - Use uv run for faster environment management, or activate manually</p>
+
+          <!-- Plans Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-gradient-to-r from-blue-50/60 to-purple-50/60 p-3 rounded-xl border border-slate-200">
+            <div class="flex flex-col gap-1.5 relative">
+              <span class="text-[9px] uppercase font-bold tracking-wider text-indigo-700 ml-2 bg-blue-100 px-2 py-0.5 rounded-full inline-block self-start w-max mb-[-4px] shadow-sm">Plan 1 (Recommended)</span>
+              <code class="bg-white border-l-3 border-purple-600 text-slate-800 font-mono text-sm tracking-wide hover:bg-blue-50 transition-colors px-2 py-1.5 rounded-md shadow-sm inline-block block w-full">uv run mlflow run .</code>
+            </div>
+
+            <div class="flex flex-col gap-1.5 relative">
+              <span class="text-[9px] uppercase font-bold tracking-wider text-indigo-700 ml-2 bg-purple-100 px-2 py-0.5 rounded-full inline-block self-start w-max mb-[-4px] shadow-sm">Plan 2 (Traditional)</span>
+              <div class="flex flex-col gap-1 mt-1">
+                <code class="bg-white text-slate-800 font-mono text-xs tracking-wide hover:bg-purple-50 transition-colors px-2 py-1 rounded-md shadow-sm inline-block block w-full ml-auto mr-[9.5px] mt-[-3.5px] border-l-4 border-indigo-600">source .venv/bin/activate</code>
+                <div class="flex flex-col gap-[-3px] pt-[17.5px] ml-auto mr-2 text-left leading-none select-none self-end w-max rounded-lg bg-purple-100 px-4 py-[-8px] border-l-4 border-indigo-600 shadow-sm mt-[7.5px] -mt-[3.5px]">
+                  <code class="text-slate-800 font-mono text-xs tracking-wide hover:bg-purple-50 transition-colors px-1 py-0 rounded-md shadow-sm inline-block block w-full ml-auto mr-4 mt-[-2.5px]">mlflow run .</code>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    <!-- Streamlit + FastAPI Section -->
+  <div class="pt-6 px-4 md:px-8 pb-12">
+      <h2 class="text-lg font-bold text-slate-800 mb-3 flex items-center gap-2 pr-4 rounded-xl bg-gradient-to-r from-green-50 to-emerald-50 p-3 -mx-4 border-l-4 border-green-600 w-full">
+        <span class="w-1 h-6 bg-green-600 rounded"></span>
+        Streamlit + FastAPI Architecture (5-Minute Plans)
+      </h2>
+
+      <!-- Plan Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+        <!-- P1 Card -->
+        <div class="bg-white rounded-xl border-l-4 border-green-600 hover:border-green-500 transition-all shadow-md p-4 flex items-start gap-3 group cursor-pointer bg-gradient-to-r from-transparent to-slate-50/80">
+          <span class="flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-green-600 to-emerald-700 text-white font-bold items-center justify-center flex shadow-md group-hover:scale-105 transition-transform duration-200">P</span>
+          <div class="flex-grow space-y-1.5">
+            <h3 class="font-semibold text-slate-800 leading-tight">Local Dev (Split)</h3>
+            <p class="text-sm text-indigo-700 font-mono bg-gradient-to-r from-green-50 to-emerald-50/40 px-2 py-1 rounded-lg border-l-3 border-slate-800 inline-block">FastAPI (8000) → Streamlit (8501)</p>
+            <code class="text-xs bg-gradient-to-r from-green-100 to-emerald-100 text-indigo-700 px-2 py-0.5 rounded border-l-3 border-slate-400 shadow-inner font-mono">uv run uvicorn main:app & streamlit app --server.port 8501</code>
+          </div>
+        </div>
+
+        <!-- P2 Card -->
+        <div class="bg-white rounded-xl border-l-4 border-green-600 hover:border-green-500 transition-all shadow-md p-4 flex items-start gap-3 group cursor-pointer bg-gradient-to-r from-transparent to-slate-50/80">
+          <span class="flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-green-600 to-emerald-700 text-white font-bold items-center justify-center flex shadow-md group-hover:scale-105 transition-transform duration-200">P</span>
+          <div class="flex-grow space-y-1.5">
+            <h3 class="font-semibold text-slate-800 leading-tight">Containerized (Docker)</h3>
+            <p class="text-sm text-indigo-700 font-mono bg-gradient-to-r from-green-50 to-emerald-50/40 px-2 py-1 rounded-lg border-l-3 border-slate-800 inline-block">docker-compose orchestration</p>
+            <code class="text-xs bg-gradient-to-r from-green-100 to-emerald-100 text-indigo-700 px-2 py-0.5 rounded border-l-3 border-slate-400 shadow-inner font-mono">docker-compose up -d fastapi streamlit</code>
+          </div>
+        </div>
+
+        <!-- P3 Card -->
+        <div class="bg-white rounded-xl border-l-4 border-green-600 hover:border-green-500 transition-all shadow-md p-4 flex items-start gap-3 group cursor-pointer bg-gradient-to-r from-transparent to-slate-50/80">
+          <span class="flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-green-600 to-emerald-700 text-white font-bold items-center justify-center flex shadow-md group-hover:scale-105 transition-transform duration-200">P</span>
+          <div class="flex-grow space-y-1.5">
+            <h3 class="font-semibold text-slate-800 leading-tight">Cloud Managed (Render)</h3>
+            <p class="text-sm text-indigo-700 font-mono bg-gradient-to-r from-green-50 to-emerald-50/40 px-2 py-1 rounded-lg border-l-3 border-slate-800 inline-block">FastAPI Render → Streamlit Cloud</p>
+            <code class="text-xs bg-gradient-to-r from-green-100 to-emerald-100 text-indigo-700 px-2 py-0.5 rounded border-l-3 border-slate-400 shadow-inner font-mono">render.com | streamlit.cloud</code>
+          </div>
+        </div>
+
+      <!-- P4 Card -->
+<div class="bg-white rounded-xl border-l-4 border-green-600 hover:border-green-500 transition-all shadow-md p-4 flex items-start gap-3 group cursor-pointer bg-gradient-to-r from-transparent to-slate-50/80">
+  <span class="flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-green-600 to-emerald-700 text-white font-bold items-center justify-center flex shadow-md group-hover:scale-105 transition-transform duration-200">P</span>
+  <div class="flex-grow space-y-1.5">
+    <h3 class="font-semibold text-slate-800 leading-tight">The Shortcut (No-API)</h3>
+    <p class="text-sm text-indigo-700 font-mono bg-gradient-to-r from-green-50 to-emerald-50/40 px-2 py-1 rounded-lg border-l-3 border-slate-800 inline-block">Single App Experience</p>
+    <code class="text-xs bg-gradient-to-r from-green-100 to-emerald-100 text-indigo-700 px-2 py-0.5 rounded border-l-3 border-slate-400 shadow-inner font-mono">streamlit run main.py</code>
+  </div>
+</div>
+
+<!-- P5 Card -->
+<div class="bg-white rounded-xl border-l-4 border-green-600 hover:border-green-500 transition-all shadow-md p-4 flex items-start gap-3 group cursor-pointer bg-gradient-to-r from-transparent to-slate-50/80">
+  <span class="flex-shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-green-600 to-emerald-700 text-white font-bold items-center justify-center flex shadow-md group-hover:scale-105 transition-transform duration-200">P</span>
+  <div class="flex-grow space-y-1.5">
+    <h3 class="font-semibold text-slate-800 leading-tight">Production Grade (Proxy)</h3>
+    <p class="text-sm text-indigo-700 font-mono bg-gradient-to-r from-green-50 to-emerald-50/40 px-2 py-1 rounded-lg border-l-3 border-slate-800 inline-block">Nginx Reverse Proxy → FastAPI → Streamlit</p>
+    <code class="text-xs bg-gradient-to-r from-green-100 to-emerald-100 text-indigo-700 px-2 py-0.5 rounded border-l-3 border-slate-400 shadow-inner font-mono">nginx.conf → uvicorn + streamlit</code>
+  </div>
+</div>
+
+      <!-- Footer -->
+<div class="pt-8 pb-16 mt-auto bg-gradient-to-r from-blue-900/20 to-purple-900/20 border-t border-slate-100">
+        <p class="text-center text-sm font-semibold tracking-widest uppercase text-indigo-700 px-4 md:px-8 pb-3 opacity-60 hover:opacity-80 transition-opacity cursor-pointer underline decoration-blue-500/50 underline-offset-2">Project Knowledge Base</p>
+      </div>
+
+  <!-- Back to Top -->
+<button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 right-4 w-10 h-10 rounded-full bg-gradient-to-r from-blue-600 to-purple-700 text-white font-bold items-center justify-center flex shadow-lg hover:shadow-xl transition-shadow cursor-pointer z-50">
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 transform -rotate-90">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h7.5m0 0l3.75 3.75M16.5 12H9"></path>
+  </svg>
+</button>
+
+    </div>
+  </div>
+
+</body>
+</html>
